@@ -2,23 +2,26 @@
 % Sources : R993 classe 0,93 ; R995 ordre 0,81 ; PIPELINE étape 4 (les trois grossissements passent par un même classifieur,
 % un seul score par coquillage) ; DECISIONS ven 19h (40° et 50°) ; reports/incoherences_referentiel.csv ;
 % prédiction conforme (court-reglog). Texte provisoire, à reformuler ensemble.
-\newcommand{\qr}[3]{\node[bloc, sanscesure, text width=38mm, minimum height=12mm, align=center] at (#1) {{\scriptsize\color{gris}#2}\\[1pt]{\normalsize\bfseries\color{accent}#3}};}
+% Question 2 (6 déc.) : même modèle, par lot, 27 coquillages (seuls chiffres par grossissement) : ordre R44 0,75 (x200), R48 0,80 (x500),
+% R52 0,79 (x1500), R56 0,85 (les trois) ; à la classe un seul grossissement fait aussi bien (R42 0,93, R46 0,97, R50 0,97, R54 0,93).
+% Écarts dans la marge d'erreur (DECISIONS ven 17h). Question 5 : reports/incoherences_referentiel.csv (WoRMS : Pteriida = Ostreida).
+\newcommand{\qr}[3]{\node[bloc, sanscesure, text width=38mm, minimum height=13mm, align=center] at (#1) {{\scriptsize\color{gris}#2}\\[1pt]{\small\bfseries\color{accent}#3}};}
 \begin{frame}
   \titre{Ce qu'il faut retenir}
   {\centering\normalsize Notre solution identifie l'origine d'une nacre, niveau par niveau,\\à partir d'images, \textbf{sans prélèvement}.\par}
-  \vspace{2mm}
+  \vspace{1.2mm}
   {\centering\Large\color{accent}\bfseries Quand il hésite, il s'arrête au niveau au-dessus\\au lieu de se tromper.\par}
-  \vspace{2mm}
+  \vspace{1.2mm}
   {\centering
   \begin{tikzpicture}[x=1mm, y=1mm]
     \qr{0,0}{1. Microscope ou lumière ?}{Micro + lumière pour affiner}
-    \qr{44,0}{2. Quels grossissements ?}{Les trois, un seul score}
+    \qr{44,0}{2. Quels grossissements ?}{Les 3 : ordre 0,85\\Un seul : 0,75 à 0,80}
     \qr{88,0}{3. Quelles images de lumière ?}{Deux angles : 40°, 50°}
     \qr{0,-15}{4. Jusqu'à quel niveau ?}{Classe 0,93 · ordre 0,81}
-    \qr{44,-15}{5. Incohérences ?}{« Pteriida » périmé}
-    \qr{88,-15}{6. Peu de données ?}{Modèle simple, testé par lot}
+    \qr{44,-15}{5. Le tableau a-t-il des erreurs ?}{Des noms périmés :\\« Pteriida » = Ostreida}
+    \qr{88,-15}{6. Si peu de données, ça tient ?}{Modèle simple, testé sur\\des lots jamais vus}
   \end{tikzpicture}\par}
   \vfill
-  {\centering\scriptsize\color{gris}Limite : 28 coquillages ; la suite : de nouveaux lots.\par}
+  {\centering\scriptsize\color{gris}Question 2 : 27 coquillages, même modèle ; l'écart reste dans la marge d'erreur. Limite : 28 coquillages ; la suite : de nouveaux lots.\par}
   \vspace{1.5mm}
 \end{frame}
