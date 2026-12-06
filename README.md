@@ -20,6 +20,9 @@ Il s'arrête dès qu'il n'est plus assez sûr, et dit pourquoi.
 Les images et les caches ne sont pas dans le dépôt. Déposer les jeux `dataset_etudiants` et `dataset_jury` dans `data/` :
 la disposition attendue est décrite dans [data/README.md](data/README.md).
 
+**Coquillage 20_3 : à vérifier.** Il est étiqueté et le modèle a appris dessus. Avant de prédire ou de réentraîner,
+vérifier qu'il est bien dans `dataset_etudiants` et qu'il n'est pas dans `dataset_jury` : voir [data/README.md](data/README.md).
+
 ## Installation
 
 Avec [uv](https://docs.astral.sh/uv/), qui installe Python 3.13 et les dépendances aux versions verrouillées dans `uv.lock` :
@@ -69,7 +72,8 @@ ou « pas d'image macro »). Compter environ une seconde et demie par image macr
 Il faut le jeu `dataset_etudiants` fourni par les organisateurs, déposé dans `data/`.
 
 ```bash
-# 1. Jeu à 28 coquillages : ajoute au tableau les 15 images micro du coquillage 20_3 (envoyées à part).
+# 1. Jeu à 28 coquillages : ajoute au tableau les 15 images micro du coquillage 20_3
+#    (vérifier d'abord qu'il est dans dataset_etudiants et pas dans dataset_jury : voir data/README.md).
 uv run python scripts/preparer_donnees.py data/dataset_etudiants data/etudiants_28
 
 # 2. Description des images micro (environ 1 h 50 sur 12 cœurs sans carte graphique ; fait une seule fois).

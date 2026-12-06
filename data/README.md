@@ -39,7 +39,18 @@ Un fichier `.csv` par jeu, une ligne par image.
 Un jeu à identifier sans tableau est accepté par l'interface : chaque sous-dossier de `micro/` est alors lu comme un
 coquillage.
 
-## Coquillage 20_3
+## Coquillage 20_3 : à vérifier
 
-Ses 15 images micro ont été envoyées à part et ne figurent pas dans `dataset_nacre_train.csv`. Les placer dans
-`dataset_etudiants/micro/lot20_ind3/` ; `scripts/preparer_donnees.py` ajoute leurs lignes au tableau.
+Le coquillage 20_3 (Trochida, *Monodonta*) est étiqueté et le modèle livré a appris dessus. Avant toute prédiction ou
+tout réentraînement, vérifier que :
+
+- ses images sont dans le jeu d'entraînement : `dataset_etudiants/micro/lot20_ind3/` (15 images) et
+  `dataset_etudiants/macro/lot20_ind3/` ;
+- il n'est pas dans le jeu du jury : pas de dossier `dataset_jury/micro/lot20_ind3/`, et aucune ligne du lot 20,
+  individu 3 dans `dataset_jury/dataset_nacre_test.csv`.
+
+Le jeu du jury compte alors 4 coquillages : 6_1, 14_1, 16_1 et 20_6. S'il contenait 20_3, celui-ci serait « reconnu »
+plutôt que prédit.
+
+Ses images micro ne figurent pas dans `dataset_nacre_train.csv` : `scripts/preparer_donnees.py` ajoute leurs lignes au
+tableau (voir le README principal).
