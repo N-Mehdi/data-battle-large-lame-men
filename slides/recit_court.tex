@@ -1,0 +1,84 @@
+% VERSION COURTE du pitch Nacre (10 min) : 16 diapos, plus le titre et le merci. Brouillon à retravailler ensemble.
+% Construite sur le diaporama de Mehdi (28 coquillages) ; recit_combine.tex reste la version longue, inchangée.
+% Les diapos « court-* » sont nouvelles ; les autres sont celles de la version longue. Le reste est en annexe, après le merci.
+%
+% Fil : une question, l'enjeu, nous ; ce que montrent les images ; notre approche ; les erreurs et le rebondissement ;
+% le concept clé (s'arrêter) ; le chiffre clé ; la démo, le coût, l'IA ; la phrase à retenir.
+% On ne dévoile pas le chiffre avant sa diapo (le titre de 22-arret est remplacé ici).
+%
+% Orateurs (à répartir) : orateur 1 jusqu'à 06-piege-lot ; orateur 2 de 12-architecture à 21-iridescence-indice ;
+% orateur 3 de 22-arret à la conclusion.
+% Pour gagner une minute : fondre court-nous dans court-enjeu, ou passer 13-pourquoi-vision en annexe.
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage{recit}
+
+\renewcommand{\soustitre}{Peut-on lire l'origine d'une nacre dans une image ?}
+
+% La phrase en italique du bas (\retenir) est coupée partout, sauf là où on la rallume.
+\let\retenirorig\retenir
+\newcommand{\sansretenir}{\renewcommand{\retenir}[1]{}}
+\newcommand{\avecretenir}{\let\retenir\retenirorig}
+
+\begin{document}
+
+\diapo{00-titre}
+\sansretenir
+
+\acte{L'enjeu}
+\avecretenir\diapo{01-probleme}\sansretenir
+\diapo{court-enjeu}
+\diapo{court-nous}
+
+\acte{Ce que montrent les images}
+\diapo[28 coquillages, rangés en 13 lots]{05-donnees-27}
+\avecretenir\diapo{06-piege-lot}\sansretenir
+
+\acte{Notre approche}
+\diapo{12-architecture}
+\diapo{13-pourquoi-vision}
+\diapo[Sur des coquillages jamais vus : peu d'erreurs, de moins en moins vérifiables]{15-f1-erreurs}
+
+\acte{Quand il se trompe}
+\diapo{20-flou}
+\avecretenir\diapo{21-iridescence-indice}\sansretenir
+
+\acte{Le concept clé}
+\diapo[Quand il hésite, le modèle s'arrête au niveau au-dessus]{22-arret}
+\diapo{court-chiffre}
+
+\acte{En pratique}
+\diapo[Démo : une fiche par coquillage]{25-interface}
+\diapo{court-cout}
+
+\acte{Notre méthode : l'IA agentique}
+\diapo[Un agent IA qui code et teste, sous nos règles écrites]{26-ia-orchestration}
+
+\acte{}
+\diapo{court-conclusion}
+
+\diapo{32-merci}
+
+% ---------- annexes : pour les questions
+\annexes
+\avecretenir
+\diapo{23b-modele-28}
+\diapo{10-carte}
+\diapo{16-mur}
+\diapo{14-pourquoi-reglog}
+\diapo{18-critere-aveugle}
+\diapo{17-score-parfait}
+\diapo{24-jury}
+\diapo{23-vote-tuiles}
+\diapo{04-regles-avant}
+\diapo{07-lumiere}
+\diapo{08-nettoyer}
+\diapo{09-mesures}
+\diapo{11-motifs}
+\diapo{19-gris}
+\diapo{27-impacts-arbre}
+\diapo{28-impacts-alternatives}
+\diapo{29-limites}
+\diapo{30-apres-fiche}
+\finannexes
+
+\end{document}

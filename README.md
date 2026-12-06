@@ -4,6 +4,14 @@ Data Challenge 2026, sujet ETIS / INP. À partir d'images microscopiques d'un co
 macro sous dix angles d'éclairage), le modèle rend sa taxonomie rang par rang : classe, ordre, famille, genre.
 Il s'arrête dès qu'il n'est plus assez sûr, et dit pourquoi.
 
+## Démo en ligne, en un clic
+
+**[Ouvrir la démo](https://raw.githack.com/N-Mehdi/data-battle-large-lame-men/main/docs/index.html)** : rien à installer.
+Choisissez un coquillage du jury : la page montre ce que regarde le modèle au microscope, le test de la lumière (iridescence),
+et la réponse qui descend rang par rang jusqu'à ce que le modèle doute. Les réponses sont celles calculées par le modèle sur les
+vraies images ; la page les rejoue. Pour identifier vos propres images, lancer l'interface complète (plus bas).
+Source de la page : [`docs/`](docs/).
+
 ## Contenu
 
 | Dossier | Rôle |
@@ -11,6 +19,8 @@ Il s'arrête dès qu'il n'est plus assez sûr, et dit pourquoi.
 | `modeles/nacre_micro_28.joblib` | le modèle livré, appris sur 28 coquillages (996 images micro), et sa fiche `.json` |
 | `src/nacre/` | le code : chargement des données, description des images, classifieur hiérarchique, règle de décision |
 | `app/` | l'interface Streamlit |
+| `docs/` | la démo en ligne (une page, aucune installation) |
+| `slides/` | le diaporama du pitch (LaTeX) : version longue et version courte |
 | `scripts/` | préparation des données et évaluation |
 | `reports/macro_couleur_angle.csv` | indices d'iridescence des coquillages macro de référence (sert à fixer la règle macro) |
 | `data/` | emplacement des données, à remplir (format décrit dans `data/README.md`) |

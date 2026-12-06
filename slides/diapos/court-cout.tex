@@ -1,0 +1,29 @@
+% VERSION COURTE. Coût de calcul et impact en production, avec le calcul indirect écrit sur la diapo.
+% Sources : 27-impacts-arbre (16 min de processeur pour 981 images, aucune carte graphique ; 150 W supposés, d'où ≈ 0,04 kWh) ;
+% 30-apres-fiche (9 images au microscope et 2 angles d'éclairage par coquillage).
+% Calcul : 0,04 kWh / 981 images ≈ 0,04 Wh par image ; 9 images ≈ 0,37 Wh ; 16 min / 981 ≈ 1 s par image, soit ≈ 10 s.
+% Comparaison : 0,37 Wh = une ampoule LED de 10 W allumée environ 2 minutes.
+% L'éclairage sous 2 angles (indice d'iridescence) est un calcul de couleur moyenne : négligeable devant le réseau de vision.
+\begin{frame}
+  \titre{En production : environ 10 secondes de processeur par coquillage}
+  \vspace{3mm}
+  \begin{columns}[T, onlytextwidth]
+    \column{.31\textwidth}\centering
+      \etiq{MESURÉ}\par\vspace{2mm}
+      \grandchiffre{16 min}{de processeur pour décrire\\les 981 images du challenge}\vspace{2mm}
+      {\small Aucune carte graphique.\par}
+    \column{.36\textwidth}\centering
+      \etiq{CALCULÉ POUR UN COQUILLAGE}\par\vspace{2mm}
+      \grandchiffre{$\approx$ 0,4 Wh}{9 images au microscope\\et 2 angles d'éclairage}\vspace{2mm}
+      {\small Une ampoule LED allumée\\2 minutes.\par}
+    \column{.29\textwidth}\centering
+      \etiq{EFFETS INDIRECTS}\par\vspace{2mm}
+      \begin{tikzpicture}
+        \node[appris, sanscesure, text width=34mm, align=left] (a) {Aucun prélèvement,\\aucun envoi en laboratoire};
+        \node[faux, sanscesure, text width=34mm, align=left, below=2mm of a] (b) {Risque : trop de confiance\\{\color{nuit}parade : il s'arrête quand il doute}};
+      \end{tikzpicture}
+  \end{columns}
+  \vfill
+  {\scriptsize\color{gris}Calcul : 150 W supposés $\times$ 16 min $\approx$ 0,04 kWh pour 981 images, soit $\approx$ 0,04 Wh par image ; $\times$ 9 images.\par}
+  \vspace{1.5mm}
+\end{frame}
