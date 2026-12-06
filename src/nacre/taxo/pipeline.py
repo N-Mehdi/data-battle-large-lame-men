@@ -179,9 +179,19 @@ def predire(a) -> None:
     probas = pd.concat([pr.rename_axis("id_ind").reset_index().melt("id_ind", var_name="taxon", value_name="proba").assign(niveau=n)
                         for n, pr in modele.probas(meta, X).items()])[["id_ind", "niveau", "taxon", "proba"]].round(4)
     regle = dict(paquet["regle_macro"], iridescence={})
-    if a.macro and a.macro.exists():
+    source_macro = "absente"
+    if a.macro and a.macro.exists():  # indices déjà calculés, donnés dans un tableau
         m = pd.read_csv(a.macro, dtype={"id_ind": str}).groupby("id_ind")["iridescence"].first().round(2)
         regle["iridescence"] = {i: float(v) for i, v in m.items() if i in set(pred["id_ind"])}
+        source_macro = f"lue dans {a.macro}"
+    elif a.racine and not a.sans_macro:  # sinon : calculés à partir des images macro du jeu, s'il en a
+        from nacre.macro.iridescence import iridescences
+
+        regle["iridescence"], illisibles = iridescences(a.racine, a.cache, set(pred["id_ind"].astype(str)))
+        if illisibles:
+            print(f"Macro : {len(illisibles)} image(s) ou coquillage(s) illisible(s) : " + " ; ".join(illisibles[:5]))
+        if regle["iridescence"]:
+            source_macro = "calculée sur les images macro de " + ", ".join(sorted(regle["iridescence"]))
     ens = ensembles(probas, paquet["calibrage"], a.alpha, {"classe": a.alpha_classe})
     # La réponse s'arrête au niveau --jusqu-a (genre par défaut) : l'espèce est apprise sur un seul lot par espèce, non revendiquée.
     ens = ens[ens["niveau"].isin(NIVEAUX[: NIVEAUX.index(a.jusqu_a) + 1])]
@@ -226,7 +236,7 @@ def predire(a) -> None:
     pd.set_option("display.width", 250, "display.max_colwidth", 70)
     cols = ["id_ind", "n_images"] + [c for n in NIVEAUX for c in (n, f"{n}_proba") if c in pred.columns] + ["sim_plus_proche", "sim_hors_lot", "rang_nouveaute", "plus_proches"]
     print(pred[cols].to_string(index=False))
-    print(f"Réponse finale (garantie {1 - a.alpha_classe:.0%} à la classe, {1 - a.alpha:.0%} ensuite, arrêt : {a.jusqu_a}, réflectance {'lue dans ' + str(a.macro) if regle['iridescence'] else 'absente'}) :")
+    print(f"Réponse finale (garantie {1 - a.alpha_classe:.0%} à la classe, {1 - a.alpha:.0%} ensuite, arrêt : {a.jusqu_a}, réflectance {source_macro if regle['iridescence'] else 'absente'}) :")
     print(reponse.to_string(index=False))
     if not a.coquillage:
         print(f"PREDICTIONS_ECRITES {a.sortie} ; {f_rep}")
@@ -249,7 +259,10 @@ def main() -> None:
     q.add_argument("--racine", type=Path, default=None, help="jeu avec tableau (dataset_jury)")
     q.add_argument("--dossier", type=Path, default=None, help="images sans tableau : un sous-dossier par coquillage")
     q.add_argument("--cache", type=Path, required=True, help="cache des descriptions de CE jeu d'images")
-    q.add_argument("--macro", type=Path, default=None, help="CSV des indices d'iridescence (colonnes id_ind, iridescence)")
+    q.add_argument("--macro", type=Path, default=None,
+                   help="CSV d'indices d'iridescence déjà calculés (colonnes id_ind, iridescence) ; sans cette option, "
+                        "ils sont calculés sur les images macro du jeu (--racine), s'il en a")
+    q.add_argument("--sans-macro", action="store_true", help="ne pas utiliser les images macro : réponse micro seule")
     q.add_argument("--alpha", type=float, default=0.25, help="1 - garantie des ensembles conformes, niveaux sous la classe")
     q.add_argument("--alpha-classe", type=float, default=0.10, help="1 - garantie à la classe (plus stricte : une erreur y fausse toute la suite)")
     q.add_argument("--jusqu-a", default="genre", choices=list(NIVEAUX), help="dernier niveau rendu dans la réponse")

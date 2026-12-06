@@ -55,6 +55,15 @@ uv run python -m nacre.taxo.pipeline predire --modele modeles/nacre_micro_28.job
     --racine data/dataset_jury --cache cache/a_identifier --monde-clos --sortie sorties/predictions.csv
 ```
 
+La commande lit les images micro, puis les images macro des coquillages qui en ont : elle calcule leur indice
+d'iridescence et applique la règle macro à l'ordre. La dernière ligne affichée avant le tableau dit quels coquillages
+ont été lus en macro, et la colonne `effet_macro` ce que la macro a changé (« confirme », « précise », « contredit »,
+ou « pas d'image macro »). Compter environ une seconde et demie par image macro, la première fois.
+
+- `--sans-macro` : réponse à partir des images micro seules.
+- `--macro <tableau.csv>` : utiliser des indices d'iridescence déjà calculés (colonnes `id_ind`, `iridescence`) au lieu de
+  lire les images.
+
 ## Réentraîner
 
 Il faut le jeu `dataset_etudiants` fourni par les organisateurs, déposé dans `data/`.

@@ -26,9 +26,8 @@ from nacre.taxo.pipeline import ensembles, lire_reglage, lister_dossier  # noqa:
 from nacre.taxo.reponse import ORDRE_HALIOTIS, repondre  # noqa: E402
 
 TRAVAIL = DEPOT.parent / "app_travail"  # hors du dépôt : caches et dossiers déposés
-# Échelle de radiance commune fixée par l'équipe sur les coquillages macro de référence (journal « macro-couleur »).
-ECHELLE_MACRO = 0.002548
-FACTEUR_MACRO = 8
+from nacre.macro.iridescence import ECHELLE as ECHELLE_MACRO  # noqa: E402
+from nacre.macro.iridescence import FACTEUR as FACTEUR_MACRO  # noqa: E402
 
 
 # ----------------------------------------------------------------------------------------------- modèles
