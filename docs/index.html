@@ -304,23 +304,39 @@ function dessine() {
   const box = $('carte'), cv = $('champ'), W = box.clientWidth, H = box.clientHeight;
   if (!W) return;
   const m = RL[rangVue], K = m.taxa.length, cols = m.taxa.map(t => hex(COUL[t]));
-  const n = 3, w = Math.round(W / n), h = Math.round(H / n);
+  // fond calculé à la résolution réelle de l'écran, couleurs mélangées selon les probabilités : aucun escalier
+  const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(W * dpr), h = Math.round(H * dpr);
   cv.width = w; cv.height = h;
-  const g = cv.getContext('2d'), im = g.createImageData(w, h), arg = new Uint8Array(w * h);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const pr = proba(rangVue, X0 + (X1 - X0) * x / w, Y1 - (Y1 - Y0) * y / h);
-    let k = 0; for (let q = 1; q < K; q++) if (pr[q] > pr[k]) k = q;
-    arg[y * w + x] = k;
-    const t = (pr[k] - 1 / K) / (1 - 1 / K) * .6, o = (y * w + x) * 4, c = cols[k];
-    im.data[o] = 11 + (c[0] - 11) * t; im.data[o+1] = 16 + (c[1] - 16) * t; im.data[o+2] = 19 + (c[2] - 19) * t; im.data[o+3] = 255;
-  }
-  for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) {
-    const a = arg[y * w + x];
-    if (a !== arg[y * w + x + 1] || a !== arg[(y + 1) * w + x]) { const o = (y * w + x) * 4; im.data[o] = im.data[o+1] = im.data[o+2] = 225; }
-  }
+  const g = cv.getContext('2d'), im = g.createImageData(w, h), z = new Float64Array(K);
+  for (let y = 0; y < h; y++) { const vy = Y1 - (Y1 - Y0) * (y + .5) / h;
+    for (let x = 0; x < w; x++) { const vx = X0 + (X1 - X0) * (x + .5) / w;
+      let mx = -Infinity; for (let k = 0; k < K; k++) { z[k] = m.W[k][0] * vx + m.W[k][1] * vy + m.b[k]; if (z[k] > mx) mx = z[k]; }
+      let tot = 0, pm = 0; for (let k = 0; k < K; k++) { z[k] = Math.exp(z[k] - mx); tot += z[k]; }
+      let r = 0, gg = 0, bb = 0, wt = 0;
+      for (let k = 0; k < K; k++) { const pk = z[k] / tot; if (pk > pm) pm = pk; const q = pk ** 6; r += q * cols[k][0]; gg += q * cols[k][1]; bb += q * cols[k][2]; wt += q; }
+      const t = (pm - 1 / K) / (1 - 1 / K) * .6, o = (y * w + x) * 4;
+      im.data[o] = 11 + (r / wt - 11) * t; im.data[o+1] = 16 + (gg / wt - 16) * t; im.data[o+2] = 19 + (bb / wt - 19) * t; im.data[o+3] = 255;
+    } }
   g.putImageData(im, 0, 0);
   const sx = v => (v - X0) / (X1 - X0) * W, sy = v => (Y1 - v) / (Y1 - Y0) * H, col = NIV.indexOf(rangVue) + 3;
-  let svg = PTS.map(p => { const t = p[col], ok = m.taxa.includes(t), f = ok ? COUL[t] : 'none', st = ok ? '#07090b' : '#6b757b';
+  let svg = '';
+  for (let a = 0; a < K; a++) for (let c = a + 1; c < K; c++) {
+    const d = [m.W[a][0] - m.W[c][0], m.W[a][1] - m.W[c][1]], e = m.b[a] - m.b[c], dd = d[0] * d[0] + d[1] * d[1];
+    if (!dd) continue;
+    const p0 = [-e * d[0] / dd, -e * d[1] / dd], u = [-d[1], d[0]];
+    let lo = -Infinity, hi = Infinity;
+    const garde = (A, C) => { const f0 = A[0] * p0[0] + A[1] * p0[1] + C, fu = A[0] * u[0] + A[1] * u[1];
+      if (Math.abs(fu) < 1e-12) { if (f0 < 0) hi = -Infinity; return; }
+      const t = -f0 / fu; if (fu > 0) lo = Math.max(lo, t); else hi = Math.min(hi, t); };
+    garde([1, 0], -X0); garde([-1, 0], X1); garde([0, 1], -Y0); garde([0, -1], Y1);
+    for (let k = 0; k < K; k++) if (k !== a && k !== c) garde([m.W[a][0] - m.W[k][0], m.W[a][1] - m.W[k][1]], m.b[a] - m.b[k]);
+    if (hi - lo > 1e-9) {
+      const P = t => [sx(p0[0] + t * u[0]), sy(p0[1] + t * u[1])], [x1, y1] = P(lo), [x2, y2] = P(hi);
+      svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0b1013" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>`
+           + `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ece8df" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>`;
+    }
+  }
+  svg += PTS.map(p => { const t = p[col], ok = m.taxa.includes(t), f = ok ? COUL[t] : 'none', st = ok ? '#07090b' : '#6b757b';
     return p[3] === 'Gastéropode' ? `<path d="M${sx(p[1])},${sy(p[2]) - 6} l6,10 h-12 z" fill="${f}" stroke="${st}" stroke-width="1.2"/>` : `<circle cx="${sx(p[1])}" cy="${sy(p[2])}" r="5" fill="${f}" stroke="${st}" stroke-width="1.2"/>`; }).join('');
   if (choisi) {
     const [x, y] = JURY[choisi.id], pr = proba(rangVue, x, y); let k = 0; pr.forEach((v, q) => { if (v > pr[k]) k = q; });
