@@ -11,7 +11,7 @@
    IDEA: une clé de détermination de naturaliste, qu'on descend rang par rang et qui s'arrête quand elle doute.
    PICTURE: la nacre elle-même, qui change de couleur sous la lumière qui tourne ; puis la clé qui se remplit.
    COLOUR and TYPE: fond noir des photos, encre nacre, un vert d'eau pour « sûr », un corail pour « arrêt » ; Instrument Serif et Manrope.
-   LAYOUT: écran 1 la nacre et la question ; puis la démo, les chiffres, le mécanisme, la méthode agentique. */
+   LAYOUT: écran 1 la nacre et la question ; puis la démo, la régression logistique, les chiffres, le mécanisme. */
 :root{color-scheme:dark;--bg:#07090b;--panel:#10151a;--line:#232c34;--ink:#ece8df;--mute:#9aa3a8;--ok:#7fd1c4;--stop:#ff8a73;--blue:#5a9cff;--orange:#ff9a4a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
@@ -37,7 +37,7 @@ p{margin:0}a{color:var(--ok)}
 .angle b{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
 .cap{font-size:14px;color:var(--mute);margin-top:4px}
 /* démo */
-.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:26px 0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
 .card:hover{transform:translateY(-2px)}.card[aria-pressed=true]{border-color:var(--ok)}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;display:block;margin-bottom:10px}
@@ -92,12 +92,17 @@ s{color:var(--stop)}
 .agent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:28px}
 .loop{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;margin:0 auto}
 .loop svg{position:absolute;inset:0;width:100%;height:100%}
-.facts{list-style:none;padding:0;margin:0}
-.facts li{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;align-items:baseline}
-.facts b{font-family:"Instrument Serif",serif;font-weight:400;font-size:38px;line-height:1;color:var(--ok);text-align:right;white-space:nowrap}
+.lr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.carte{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#0b1013;margin-top:12px}
+.carte canvas,.carte svg{position:absolute;inset:0;width:100%;height:100%}
+.pr h4{margin:16px 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.pr .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.pr .row .bar{margin:0;height:8px}.pr .row .p{text-align:right;font-variant-numeric:tabular-nums}
+.pr .row.top{color:var(--ink);font-weight:600}.pr .row:not(.top){color:var(--mute)}
+.formule{font-family:"Instrument Serif",serif;font-size:22px;margin:10px 0 4px}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
-@media(max-width:900px){.hero,.stage,.agent{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.flow,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(2){border-right:0}}
+@media(max-width:900px){.hero,.stage,.lr{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.flow,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(2){border-right:0}}
 @media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.flow,.nums{grid-template-columns:minmax(0,1fr)}.nums div{border-right:0}.key li{grid-template-columns:4.6em minmax(0,1fr) 3em}.toggle{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -120,7 +125,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 
 <section class="band" id="demo" style="background:#0a0e11"><div class="wrap">
   <h2>Essayez&nbsp;: choisissez un coquillage</h2>
-  <p class="mute" style="margin-top:10px;max-width:70ch">Les quatre coquillages du jury, et un cas piège dont nous avons reçu l'étiquette après coup. Les réponses sont celles calculées par notre modèle sur leurs vraies images&nbsp;; la page les rejoue.</p>
+  <p class="mute" style="margin-top:10px;max-width:70ch">Les quatre coquillages du jury, que le modèle n'a jamais vus. Les réponses sont celles calculées par notre modèle sur leurs vraies images&nbsp;; la page les rejoue.</p>
   <div class="cards" id="cards"></div>
   <div class="stage">
     <div class="panel" id="vue">
@@ -138,6 +143,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <div class="refs" id="refs"></div>
     </div>
   </div>
+  <div class="panel lr">
+    <div>
+      <h3>Dans la tête de la régression logistique</h3>
+      <p class="mute small" style="margin-top:8px">Chaque coquillage de référence est un point. La régression trace une frontière entre gastéropodes et bivalves&nbsp;; plus un coquillage en est loin, plus elle est sûre. Ici, une illustration sur les deux axes principaux de l'ACP&nbsp;: la vraie régression fait la même chose avec les 768 nombres que le réseau tire de chaque image.</p>
+      <div class="carte" id="carte"><canvas id="champ"></canvas><svg id="pts"></svg></div>
+      <div class="legend" style="margin-top:10px"><span>▲ gastéropode de référence</span><span>● bivalve de référence</span><span style="color:var(--ink)">◎ le coquillage choisi</span><span>── frontière (probabilité 0,5)</span></div>
+    </div>
+    <div class="pr">
+      <p class="formule">probabilité = 1 / (1 + e<sup>−score</sup>)</p>
+      <p class="mute small">Le score est une somme pondérée des 768 nombres&nbsp;; les poids sont la seule chose apprise sur les 28 coquillages. Voici ce que la vraie régression répond pour <b id="pr-nom" style="color:var(--ink)"></b>, à chaque rang&nbsp;:</p>
+      <div id="pr"></div>
+    </div>
+  </div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -149,31 +167,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <div><b>16 min</b><span class="small">de processeur pour décrire les 981 images, sans carte graphique</span></div>
     <div><b>≈ 0,4 Wh</b><span class="small">par coquillage en production, soit une ampoule LED allumée 2 minutes</span></div>
   </div>
-  <p class="cap" style="margin-top:14px">Étude sur 27 coquillages étiquetés. Énergie&nbsp;: 150 W supposés × 16 min pour 981 images, puis 9 images par coquillage.</p>
+  <p class="cap" style="margin-top:14px">Étude sur 28 coquillages étiquetés (14 / 15&nbsp;: calculé sur les 27 premiers). Énergie&nbsp;: 150 W supposés × 16 min pour 981 images, puis 9 images par coquillage.</p>
 </div></section>
 
 <section class="band" style="background:#0a0e11"><div class="wrap">
   <h2>Comment ça marche</h2>
   <div class="flow">
     <div class="panel"><span class="tag">1 · Découper</span><h3>16 carrés par image</h3><p class="mute small">De 224 pixels, la taille que le réseau attend&nbsp;: aucun détail perdu.</p></div>
-    <div class="panel"><span class="tag">2 · Décrire</span><h3>Un réseau tout prêt</h3><p class="mute small">DINOv2, utilisé tel quel, jamais réentraîné&nbsp;: 27 coquillages ne suffiraient pas.</p></div>
+    <div class="panel"><span class="tag">2 · Décrire</span><h3>Un réseau tout prêt</h3><p class="mute small">DINOv2, utilisé tel quel, jamais réentraîné&nbsp;: 28 coquillages ne suffiraient pas.</p></div>
     <div class="panel"><span class="tag">3 · Décider</span><h3>Un classifieur simple</h3><p class="mute small">Une régression logistique par rang, la seule partie qui apprend, avec une probabilité pour chaque réponse.</p></div>
     <div class="panel"><span class="tag">4 · S'arrêter</span><h3>Je ne sais pas</h3><p class="mute small">On garde les réponses possibles jusqu'à couvrir la bonne 9 fois sur 10&nbsp;; s'il en reste plusieurs, on s'arrête au rang au-dessus. La lumière peut contredire l'image.</p></div>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Notre méthode&nbsp;: l'IA agentique, sous nos règles</h2>
-  <div class="agent">
-    <div class="loop"><svg id="loop" viewBox="0 0 440 440" role="img" aria-label="Boucle de travail : nous écrivons les règles, l'agent code et lance les essais, le juge mesure, tout est consigné, nous relisons et tranchons"></svg></div>
-    <div>
-      <p style="max-width:52ch">Trois élèves de l'ENSAI en statistiques et IA, qui s'intéressent de près à l'IA agentique. Un agent IA écrit le code, lance les calculs et consigne chaque essai&nbsp;; nos règles, écrites avant les résultats, décident de ce qui compte.</p>
-      <ul class="facts" style="margin-top:20px">
-        <li><b>43</b><span>critères de décision écrits <em>avant</em> de voir les résultats</span></li>
-        <li><b>1 031</b><span>résultats consignés par un juge commun, aucun retouché</span></li>
-        <li><b>68</b><span>tâches suivies dans une mémoire partagée, sous git</span></li>
-      </ul>
-    </div>
   </div>
 </div></section>
 
@@ -188,20 +191,28 @@ const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const A = [0,10,20,30,40,50,60,70,80,90].map(a => String(a).padStart(2,'0'));
 const NOMS = {Lepetellida:'ormeaux', Trochida:'troques', Pteriida:'huîtres perlières', Haliotidae:'ormeaux', Pteriidae:'huîtres perlières', Haliotis:'ormeau', Pinctada:'huître perlière', 'Gastéropode':'escargots de mer', Bivalve:'deux valves'};
 const CO = [
-  {id:'6_1', nom:'Jury 1', micro:true, rangs:[['Classe','Gastéropode',.98],['Ordre','Lepetellida',.95],['Famille','Haliotidae',.96],['Genre','Haliotis',.97]],
-   refs:'18_1 (ormeau, 0,89) · 17_1 (ormeau, 0,82) · 3_2 (ormeau, 0,71)'},
-  {id:'14_1', nom:'Jury 2', rangs:[['Classe','Bivalve',.79],['Ordre','Pteriida',.77],['Famille','Pteriidae',.77],['Genre','Pinctada',.86]],
-   refs:'9_4 (huître perlière, 0,59) · 9_2 (0,51) · 4_1 (0,49)'},
-  {id:'16_1', nom:'Jury 3', rangs:[['Classe','Bivalve',.84],['Ordre','Pteriida',.71],['Famille','Pteriidae',.72],['Genre','Pinctada',.91]],
-   refs:'4_1 (huître perlière, 0,68) · 9_4 (0,52) · 9_2 (0,44)'},
-  {id:'20_6', nom:'Jury 4', lumiere:{indice:10.1, verdict:'La lumière confirme&nbsp;: forte iridescence, comme un ormeau.'},
+  {id:'6_1', nom:'Jury 1', lot:6, ind:1, rangs:[['Classe','Gastéropode',.98],['Ordre','Lepetellida',.95],['Famille','Haliotidae',.96],['Genre','Haliotis',.97]],
+   refs:'ormeau (lot 18, ind. 1) 0,89 · ormeau (lot 17, ind. 1) 0,82 · ormeau (lot 3, ind. 2) 0,71'},
+  {id:'14_1', nom:'Jury 2', lot:14, ind:1, rangs:[['Classe','Bivalve',.79],['Ordre','Pteriida',.77],['Famille','Pteriidae',.77],['Genre','Pinctada',.86]],
+   refs:'huître perlière (lot 9, ind. 4) 0,59 · (lot 9, ind. 2) 0,51 · (lot 4, ind. 1) 0,49'},
+  {id:'16_1', nom:'Jury 3', lot:16, ind:1, rangs:[['Classe','Bivalve',.84],['Ordre','Pteriida',.71],['Famille','Pteriidae',.72],['Genre','Pinctada',.91]],
+   refs:'huître perlière (lot 4, ind. 1) 0,68 · (lot 9, ind. 4) 0,52 · (lot 9, ind. 2) 0,44'},
+  {id:'20_6', nom:'Jury 4', lot:20, ind:6, lumiere:{indice:10.1, verdict:'La lumière confirme&nbsp;: forte iridescence, comme un ormeau.'},
    rangs:[['Classe','Gastéropode',.66],['Ordre','Lepetellida',.72,'confirmé par la lumière'],['Famille','Haliotidae',.88],['Genre','Haliotis',.97]],
-   refs:'20_4 (troque, 0,61) · 17_1 (ormeau, 0,58) · 13_1 (ormeau, 0,46)'},
-  {id:'20_3', nom:'Le cas piège', piege:true, lumiere:{indice:1.6, verdict:'La lumière contredit l\'image&nbsp;: la nacre reste terne, ce n\'est pas un ormeau.'},
-   rangs:[['Classe','Gastéropode',.86],['Ordre','Trochida',null,'<s>Lepetellida 0,93</s>, écarté par la lumière'],['Famille','',null,'arrêt']],
-   refs:'20_4 (troque, 0,57) · 20_5 (ormeau, 0,43) · 18_1 (ormeau, 0,42)',
-   verite:'Étiquette reçue après coup&nbsp;: <i>Monodonta</i>, un troque (Trochida). Réponse juste, arrêtée à temps.'}
+   refs:'troque (lot 20, ind. 4) 0,61 · ormeau (lot 17, ind. 1) 0,58 · ormeau (lot 13, ind. 1) 0,46'}
 ];
+const etiq = c => `${c.nom} (lot ${c.lot}, individu ${c.ind})`;
+/* probabilités de la vraie régression (reports/predictions_jury_probas.csv) */
+const PROBAS = {
+  '6_1': {Classe:{Gastéropode:.979,Bivalve:.021}, Ordre:{Lepetellida:.946,Trochida:.027,Pteriida:.021,Veneroida:.006}, Famille:{Haliotidae:.963,Pteriidae:.023,Veneridae:.013}, Genre:{Haliotis:.974,Pinctada:.027}},
+  '14_1':{Classe:{Bivalve:.791,Gastéropode:.209}, Ordre:{Pteriida:.767,Veneroida:.117,Lepetellida:.091,Trochida:.025}, Famille:{Pteriidae:.766,Haliotidae:.125,Veneridae:.109}, Genre:{Pinctada:.860,Haliotis:.140}},
+  '16_1':{Classe:{Bivalve:.841,Gastéropode:.159}, Ordre:{Pteriida:.711,Veneroida:.174,Trochida:.060,Lepetellida:.054}, Famille:{Pteriidae:.720,Veneridae:.223,Haliotidae:.057}, Genre:{Pinctada:.914,Haliotis:.086}},
+  '20_6':{Classe:{Gastéropode:.661,Bivalve:.339}, Ordre:{Lepetellida:.717,Trochida:.261,Veneroida:.018,Pteriida:.005}, Famille:{Haliotidae:.876,Veneridae:.096,Pteriidae:.028}, Genre:{Haliotis:.970,Pinctada:.030}}
+};
+/* carte : ACP des descriptions moyennes (reports/explo/coquillages.csv) ; régression logistique à 2 variables, ajustée sur les 28 coquillages étiquetés */
+const LR = {a:[-0.10726,-0.12269], b:-0.13954};
+const PTS = [["3_1",-23.6,-19.9,"G"],["3_2",-26.8,-5.7,"G"],["4_1",-0.3,5.6,"B"],["4_2",12.1,0.2,"B"],["4_3",10.8,-13.3,"B"],["4_4",2.6,2.9,"B"],["7_1",13.3,-15.7,"G"],["7_2",4.1,-18.2,"G"],["9_1",12.4,-1.0,"B"],["9_2",10.6,-5.7,"B"],["9_4",11.2,2.2,"B"],["10_1",8.1,-0.8,"B"],["11_1",16.9,8.8,"B"],["11_2",1.6,12.6,"B"],["11_3",10.6,11.2,"B"],["11_4",14.0,4.5,"B"],["11_5",13.7,2.2,"B"],["12_1",12.5,-6.2,"G"],["13_1",-11.0,1.6,"G"],["15_1",12.9,-16.7,"G"],["17_1",-30.2,2.0,"G"],["18_1",-31.2,-5.8,"G"],["19_1",1.2,-8.6,"G"],["20_1",-4.7,20.4,"B"],["20_2",1.1,31.1,"B"],["20_4",-24.4,7.1,"G"],["20_5",-17.5,5.3,"G"],["20_3",-23.0,10.6,"G"]];
+const JURY = {'6_1':[-31.5,-8.2],'14_1':[0.6,6.0],'16_1':[2.3,7.8],'20_6':[-19.3,14.4]};
 const $ = id => document.getElementById(id);
 const imgs = (box, s) => { box.innerHTML = A.map((a,i) => `<img src="img/${s}_a${a}.jpg" alt="" class="${i?'':'on'}" loading="${i?'lazy':'eager'}">`).join(''); return [...box.querySelectorAll('img')]; };
 
@@ -215,14 +226,15 @@ minuteur = setInterval(tourne, 420);
 $('ang').addEventListener('input', e => { auto = false; pose(+e.target.value); });
 
 /* cartes */
-$('cards').innerHTML = CO.map(c => `<button class="card" data-id="${c.id}" aria-pressed="false"><img src="img/${c.id}_m1.jpg" alt=""><b>${c.nom}</b><span>${c.piege ? 'micro + lumière, étiquette connue' : c.lumiere ? 'micro + lumière' : 'microscope'}</span></button>`).join('');
+$('cards').innerHTML = CO.map(c => `<button class="card" data-id="${c.id}" aria-pressed="false"><img src="img/${c.id}_m1.jpg" alt=""><b>${c.nom}</b><span>lot ${c.lot}, individu ${c.ind} · ${c.lumiere ? 'micro + lumière' : 'microscope'}</span></button>`).join('');
 
 let jeton = 0;
 const attends = ms => new Promise(r => setTimeout(r, reduit ? 0 : ms));
 async function identifie(c) {
   const moi = ++jeton;
   document.querySelectorAll('.card').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === c.id));
-  $('titre-vue').textContent = c.nom + ' · au microscope';
+  $('titre-vue').textContent = etiq(c) + ' · au microscope';
+  regression(c);
   $('micro').innerHTML = ['×200','×500','×1500'].map((g,i) => `<div class="mi"><img src="img/${c.id}_m${i}.jpg" alt="Nacre ${g}"><img class="t" src="img/${c.id}_t${i}.jpg" alt="Votes des carrés ${g}"><span class="scan"></span><i>${g}</i></div>`).join('');
   vote(false);
   $('key').innerHTML = c.rangs.map(r => `<li class="${r[2]===null && !r[1] ? 'stop' : ''}"><span class="rk">${r[0]}</span><span class="tx">${r[1] ? `<i>${r[1]}</i>` : 'Je ne sais pas'}<small>${r[3] || (NOMS[r[1]] || '')}</small><span class="bar"><span></span></span></span><span class="p">${r[2] ? String(r[2].toFixed(2)).replace('.',',') : ''}</span></li>`).join('')
@@ -263,16 +275,48 @@ function lumiere(c) {
   requestAnimationFrame(() => { $('light').classList.add('on'); setTimeout(() => { const m = $('mk'); if (m) m.style.left = pos(c.lumiere.indice) + '%'; }, 120); });
 }
 $('cards').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) identifie(CO.find(c => c.id === b.dataset.id)); });
-identifie(CO[3]);
 
-/* boucle agentique */
-const N = [['Nous','écrivons les règles',220,62],['Agent IA','code, lance les essais',378,220],['Juge commun','mesure sur un lot jamais vu',220,378],['Mémoire','tout est consigné',62,220]];
-const svg = $('loop');
-svg.innerHTML = `<defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7fd1c4"/></marker></defs>
-  <circle cx="220" cy="220" r="158" fill="none" stroke="#232c34" stroke-width="2"/>
-  ${[[0,1],[1,2],[2,3],[3,0]].map(([i,j]) => { const [x1,y1] = N[i].slice(2), [x2,y2] = N[j].slice(2); const mx = (x1+x2)/2 + (x1+x2-440)/2*.42, my = (y1+y2)/2 + (y1+y2-440)/2*.42; return `<path d="M${x1+(x2-x1)*.28},${y1+(y2-y1)*.28} Q${mx},${my} ${x1+(x2-x1)*.72},${y1+(y2-y1)*.72}" fill="none" stroke="#7fd1c4" stroke-width="2" marker-end="url(#fl)"/>`; }).join('')}
-  ${N.map(([t,s,x,y]) => `<g><circle cx="${x}" cy="${y}" r="52" fill="#10151a" stroke="${t==='Nous'?'#ece8df':'#232c34'}" stroke-width="2"/><text x="${x}" y="${y-4}" text-anchor="middle" fill="#ece8df" font-family="Instrument Serif, serif" font-size="22">${t}</text><text x="${x}" y="${y+16}" text-anchor="middle" fill="#9aa3a8" font-family="Manrope, sans-serif" font-size="10.5">${s}</text></g>`).join('')}
-  <text x="220" y="215" text-anchor="middle" fill="#9aa3a8" font-family="Manrope, sans-serif" font-size="13">nous relisons,</text><text x="220" y="233" text-anchor="middle" fill="#9aa3a8" font-family="Manrope, sans-serif" font-size="13">nous tranchons</text>`;
+/* vue de la régression logistique */
+const X0 = -36, X1 = 22, Y0 = -24, Y1 = 34;
+const sig = z => 1 / (1 + Math.exp(-z));
+let choisi = null;
+function dessine() {
+  const box = $('carte'), cv = $('champ'), W = box.clientWidth, H = box.clientHeight;
+  if (!W) return;
+  const dpr = Math.min(2, devicePixelRatio || 1), n = 4;
+  cv.width = Math.round(W * dpr / n); cv.height = Math.round(H * dpr / n);
+  const g = cv.getContext('2d'), im = g.createImageData(cv.width, cv.height);
+  for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) {
+    const px = X0 + (X1 - X0) * x / cv.width, py = Y1 - (Y1 - Y0) * y / cv.height;
+    const p = sig(LR.a[0] * px + LR.a[1] * py + LR.b), t = Math.abs(p - .5) * 2, o = (y * cv.width + x) * 4;
+    const c = p > .5 ? [90,156,255] : [255,154,74];
+    im.data[o] = 11 + (c[0] - 11) * t * .55; im.data[o+1] = 16 + (c[1] - 16) * t * .55; im.data[o+2] = 19 + (c[2] - 19) * t * .55; im.data[o+3] = 255;
+  }
+  g.putImageData(im, 0, 0); cv.style.imageRendering = 'auto';
+  const sx = v => (v - X0) / (X1 - X0) * W, sy = v => (Y1 - v) / (Y1 - Y0) * H;
+  /* frontière : a0 x + a1 y + b = 0 */
+  const yb = x => -(LR.a[0] * x + LR.b) / LR.a[1];
+  let svg = `<line x1="${sx(X0)}" y1="${sy(yb(X0))}" x2="${sx(X1)}" y2="${sy(yb(X1))}" stroke="#ece8df" stroke-width="1.5" stroke-dasharray="6 5" opacity=".8"/>`;
+  svg += `<text x="12" y="${H - 12}" fill="#9fc2ff" font-size="13" font-family="Manrope">côté gastéropode</text><text x="${W - 12}" y="20" text-anchor="end" fill="#ffc08f" font-size="13" font-family="Manrope">côté bivalve</text>`;
+  svg += PTS.map(([id, x, y, k]) => k === 'G'
+    ? `<path d="M${sx(x)},${sy(y) - 6} l6,10 h-12 z" fill="#5a9cff" stroke="#07090b" stroke-width="1"/>`
+    : `<circle cx="${sx(x)}" cy="${sy(y)}" r="5" fill="#ff9a4a" stroke="#07090b" stroke-width="1"/>`).join('');
+  if (choisi) {
+    const [x, y] = JURY[choisi.id], p = sig(LR.a[0] * x + LR.a[1] * y + LR.b);
+    const X = sx(x), Y = sy(y), droite = X < W * .6;
+    svg += `<circle cx="${X}" cy="${Y}" r="15" fill="none" stroke="#ece8df" stroke-width="2"><animate attributeName="r" values="11;17;11" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="${X}" cy="${Y}" r="6" fill="#ece8df"/>`;
+    svg += `<text x="${droite ? X + 22 : X - 22}" y="${Y + 5}" text-anchor="${droite ? 'start' : 'end'}" fill="#ece8df" font-size="14" font-weight="600" font-family="Manrope">${choisi.nom} · gastéropode à ${String(p.toFixed(2)).replace('.', ',')}</text>`;
+  }
+  $('pts').setAttribute('viewBox', `0 0 ${W} ${H}`); $('pts').innerHTML = svg;
+}
+const roCarte = new ResizeObserver(dessine); roCarte.observe($('carte'));
+function regression(c) {
+  choisi = c; dessine();
+  $('pr-nom').textContent = etiq(c);
+  $('pr').innerHTML = Object.entries(PROBAS[c.id]).map(([rang, t]) => `<h4>${rang}</h4>` + Object.entries(t).sort((a, b) => b[1] - a[1]).map(([nom, p], i) =>
+    `<div class="row ${i ? '' : 'top'}"><span><i>${nom}</i></span><span class="bar"><span style="width:${(p * 100).toFixed(1)}%;${i ? 'background:#5d6a70' : ''}"></span></span><span class="p">${String(p.toFixed(2)).replace('.', ',')}</span></div>`).join('')).join('');
+}
+identifie(CO[3]);
 }
 </script>
 </body>
