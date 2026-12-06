@@ -1,9 +1,12 @@
 % VERSION COURTE. Les chiffres clés, sur les 28 coquillages étiquetés, chaque lot mis de côté à tour de rôle.
 % Sources : R993 (classe, par lot, 28 coquillages) : 0,93 [0,83-1,00], hasard 0,50 ; R995 (ordre, par lot, 20 vérifiables) : 0,81 [0,63-0,96], hasard 0,33.
+% Famille et genre (demande de l'équipe, 6 déc.) : R75 famille 0,86 [0,67-1,00], R77 genre 1,00 [1,00-1,00], par lot, 13 coquillages vérifiables,
+% deux taxons chacun (Haliotidae / Pteriidae, Haliotis / Pinctada) ; étude à 27 (20_3, Trochidae d'un seul lot, n'y est pas compté de toute façon).
+% Espèce : trop peu de coquillages par espèce pour un test par lot.
 % (L'ancien « 14 / 15 à l'ordre » venait de l'étude à 27 ; avec le 28e coquillage, même règle : 11 sur 15. Choix de l'équipe, 6 déc. : ne garder que les scores à 28.)
 \begin{frame}
   \titre{Sur un lot que le modèle n'a jamais vu}
-  \vspace{4mm}
+  \vspace{1mm}
   \begin{columns}[T, onlytextwidth]
     \column{.48\textwidth}\centering
       {\fontsize{54}{56}\selectfont\bfseries\color{accent}0,93\par}
@@ -16,7 +19,10 @@
       {\large l'ordre\par}
       {\small\color{gris}intervalle à 95 \% : 0,63 à 0,96 ; hasard : 0,33\par}
   \end{columns}
-  \vspace{6mm}
+  \vspace{4mm}
+  {\centering\small\color{gris}Plus bas, moins vérifiable :\quad{\color{accent}\bfseries\large 0,86} la famille\quad·\quad{\color{accent}\bfseries\large 1,00} le genre\quad·\quad l'espèce : pas assez d'exemples\par}
+  {\centering\scriptsize\color{gris}famille et genre : 13 coquillages seulement, deux choix chacun (ormeau ou huître perlière), calcul fait avant l'ajout du 28e\par}
+  \vspace{3mm}
   {\centering\normalsize Quand il hésite, il s'arrête au niveau au-dessus au lieu de se tromper.\par}
   \vfill
   {\scriptsize\color{gris}Balanced accuracy sur les 28 coquillages étiquetés, chaque lot mis de côté à tour de rôle.\par}
