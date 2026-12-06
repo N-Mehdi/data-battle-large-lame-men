@@ -1,0 +1,24 @@
+% VERSION COURTE. Fusion de court-questions (les 6 questions du sujet) et court-conclusion : ce qu'il faut retenir.
+% Sources : celles de court-questions et de court-conclusion (R993 classe 0,93 ; R995 ordre 0,81 ; DECISIONS ven 19h, 40° et 50° ;
+% reports/incoherences_referentiel.csv ; court-cout, ≈ 0,4 Wh). Texte provisoire, à reformuler ensemble.
+\newcommand{\qr}[3]{\node[bloc, sanscesure, text width=38mm, minimum height=13mm, align=center] at (#1) {{\scriptsize\color{gris}#2}\\[1pt]{\normalsize\bfseries\color{accent}#3}};}
+\begin{frame}
+  \titre{Ce qu'il faut retenir}
+  {\centering\normalsize Notre solution identifie l'origine d'une nacre, niveau par niveau,\\à partir d'images, \textbf{sans prélèvement}.\par}
+  \vspace{1mm}
+  {\centering\small\color{accent}\bfseries Elle dit jusqu'où elle est sûre, et s'arrête avant de se tromper.\par}
+  \vspace{3mm}
+  {\centering
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \qr{0,0}{1. Microscope ou lumière ?}{Les deux}
+    \qr{44,0}{2. Quels grossissements ?}{Les trois}
+    \qr{88,0}{3. Quelles images de lumière ?}{Deux angles : 40°, 50°}
+    \qr{0,-16}{4. Jusqu'à quel niveau ?}{Classe 0,93 · ordre 0,81}
+    \qr{44,-16}{5. Incohérences ?}{« Pteriida » périmé}
+    \qr{88,-16}{6. Peu de données ?}{Simple, et s'abstient}
+  \end{tikzpicture}\par}
+  \vspace{3mm}
+  {\centering\small Ce qui nous distingue : une méthode agentique, où l'IA multiplie les essais sous nos règles écrites.\par}
+  \vspace{1mm}
+  {\centering\scriptsize\color{gris}$\approx$ 0,4 Wh par coquillage, sans carte graphique. Limite : 28 coquillages ; la suite : de nouveaux lots.\par}
+\end{frame}
