@@ -1,0 +1,23 @@
+% Page de titre (logo de l'équipe en haut à droite, ajouté le 6 déc.)
+% (reprise de la version « article », pitch/main.tex)
+\begin{frame}[plain, noframenumbering]
+  \begin{tikzpicture}[remember picture, overlay]
+    \coordinate (o) at ([xshift=12mm]current page.north west);
+    \node[anchor=north west, inner sep=0pt, font=\scriptsize, text=gris] at ([yshift=-15mm]o)
+      {DATA CHALLENGE IA PAU 2026 \textperiodcentered{} SUJET NACRE (ETIS / INP)};
+    \node[anchor=north west, inner sep=0pt, align=left, font=\LARGE\bfseries] at ([yshift=-23mm]o)
+      {\grandtitre};
+    \node[anchor=north west, inner sep=0pt, font=\large, text=gris] at ([yshift=-42mm]o)
+      {\soustitre};
+    \node[anchor=north west, inner sep=0pt, font=\normalsize] at ([yshift=-54mm]o)
+      {Noé \textperiodcentered{} Mehdi \textperiodcentered{} Ali};
+    \node[anchor=north west, inner sep=0pt, font=\small, text=gris] at ([yshift=-59.5mm]o)
+      {ENSAI };
+    \node[anchor=north east, inner sep=0pt] at ([xshift=-9mm, yshift=-11mm]current page.north east)
+      {\includegraphics[height=38mm]{figures/logo_equipe.png}};
+    \node[anchor=south, inner sep=0pt] (bande) at ([yshift=9mm]current page.south)
+      {\includegraphics[width=\paperwidth]{figures/bande_ormeau.jpg}};
+    \node[anchor=north west, inner sep=0pt, font=\scriptsize, text=gris] at ([xshift=12mm, yshift=-1.8mm]bande.south west)
+      {Le même fragment d'ormeau (\textit{Haliotis tuberculata}), éclairé de 0° à 90° : la couleur de la nacre dépend de l'angle.};
+  \end{tikzpicture}
+\end{frame}

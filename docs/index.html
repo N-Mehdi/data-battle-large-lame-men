@@ -33,7 +33,7 @@ p{margin:0}a{color:var(--ok)}
 .shell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;transition:opacity .55s ease-in-out}
 .shell img.on{opacity:1;z-index:2}.shell img.prev{opacity:1;z-index:1;transition:none}
 .slogan{font-family:'Instrument Serif',serif;font-size:clamp(26px,3.4vw,40px);line-height:1.15;color:var(--ok);margin:14px 0 4px;max-width:30ch}
-.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
 .qs div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#0b1013}
 .qs span{display:block;font-size:12.5px;color:var(--mute)}.qs b{display:block;font-size:17px;margin-top:3px}
 @media(max-width:700px){.qs{grid-template-columns:minmax(0,1fr)}}
@@ -174,14 +174,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <div><b>≈ 0,4 Wh</b><span class="small">par coquillage en production, soit une ampoule LED allumée 2 minutes</span></div>
   </div>
   <p class="cap" style="margin-top:14px">Balanced accuracy sur les 28 coquillages étiquetés (hasard&nbsp;: 0,50 à la classe, 0,33 à l'ordre). Calcul&nbsp;: 956 s pour les 981 images&nbsp;; énergie&nbsp;: 150 W supposés × 956 s, puis 9 images par coquillage.</p>
-  <h3 style="margin-top:34px">Les six questions du sujet</h3>
+  <h3 style="margin-top:34px">Les questions du sujet</h3>
   <div class="qs">
     <div><span>1. Microscope ou lumière&nbsp;?</span><b>Micro + lumière pour affiner</b></div>
     <div><span>2. Quels grossissements&nbsp;?</span><b>Les 3&nbsp;: ordre 0,85 · un seul&nbsp;: 0,75 à 0,80</b><span class="small">27 coquillages&nbsp;; écart dans la marge d'erreur</span></div>
     <div><span>3. Quelles images de lumière&nbsp;?</span><b>Deux angles&nbsp;: 40°, 50°</b></div>
     <div><span>4. Jusqu'à quel niveau&nbsp;?</span><b>Classe 0,93 · ordre 0,81</b></div>
-    <div><span>5. Le tableau a-t-il des erreurs&nbsp;?</span><b>Des noms périmés&nbsp;: «&nbsp;Pteriida&nbsp;» = Ostreida</b></div>
-    <div><span>6. Si peu de données, ça tient&nbsp;?</span><b>Modèle simple, testé sur des lots jamais vus</b></div>
   </div>
 </div></section>
 
