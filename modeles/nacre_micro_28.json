@@ -1,0 +1,105 @@
+{
+ "spec": "dinov2reg-b:tile224-r1-n16-mid-meanpatch:tous",
+ "durci": false,
+ "reglage": {
+  "extracteur": "dinov2reg-b",
+  "taille": 224,
+  "reduction": 1,
+  "max_tuiles": 16,
+  "sortie": "mid-meanpatch",
+  "mode": "tous"
+ },
+ "n_coquillages": 28,
+ "n_lignes": 996,
+ "niveaux": {
+  "classe": {
+   "taxons": [
+    "Bivalve",
+    "Gasteropode"
+   ],
+   "split_calibrage": "lot",
+   "n_calibrage": 28,
+   "seuils_proba": {
+    "95%": 0.4593,
+    "90%": 0.4681,
+    "80%": 0.6201
+   }
+  },
+  "ordre": {
+   "taxons": [
+    "Lepetellida",
+    "Pteriida",
+    "Trochida",
+    "Veneroida"
+   ],
+   "split_calibrage": "lot",
+   "n_calibrage": 20,
+   "seuils_proba": {
+    "95%": 0.0,
+    "90%": 0.1364,
+    "80%": 0.2408
+   }
+  },
+  "famille": {
+   "taxons": [
+    "Haliotidae",
+    "Pteriidae",
+    "Veneridae"
+   ],
+   "split_calibrage": "lot",
+   "n_calibrage": 13,
+   "seuils_proba": {
+    "95%": 0.0,
+    "90%": 0.15,
+    "80%": 0.2435
+   }
+  },
+  "genre": {
+   "taxons": [
+    "Haliotis",
+    "Pinctada"
+   ],
+   "split_calibrage": "lot",
+   "n_calibrage": 13,
+   "seuils_proba": {
+    "95%": 0.0,
+    "90%": 0.5673,
+    "80%": 0.6282
+   }
+  },
+  "espece": {
+   "taxons": [
+    "Pinctada margaritifera",
+    "Pinctada maxima"
+   ],
+   "split_calibrage": "ind",
+   "n_calibrage": 7,
+   "seuils_proba": {
+    "95%": 0.0,
+    "90%": 0.0,
+    "80%": 0.5623
+   }
+  }
+ },
+ "regle_macro": {
+  "seuil": 4.32,
+  "references_fortes": {
+   "20_5": 10.28
+  },
+  "references_faibles": {
+   "20_1": 1.82,
+   "20_2": 0.84,
+   "20_4": 1.53
+  },
+  "ordres_faibles": [
+   "Ostreida",
+   "Pectinida",
+   "Trochida"
+  ]
+ },
+ "versions": {
+  "sklearn": "1.9.1",
+  "numpy": "2.5.4",
+  "pandas": "3.0.1"
+ }
+}
