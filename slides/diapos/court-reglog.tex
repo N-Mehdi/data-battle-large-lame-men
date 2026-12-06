@@ -1,20 +1,10 @@
-% VERSION COURTE. Régression logistique : les outils utilisés, nommés, sans le détail des calculs.
+% VERSION COURTE. Régression logistique : le graphique seul (texte retiré à la demande de l'équipe, 6 déc. ; à dire à l'oral).
+% À l'oral : régression logistique par niveau sur les 768 nombres de chaque image ; L2 par défaut (C = 1), à C = 0,01 ou 100 aucun écart net ;
+% prédiction conforme (bon taxon gardé 9 fois sur 10 à la classe, 3 fois sur 4 ensuite) ; validation croisée par lot.
 % Sources : reports/PIPELINE.md (étapes 4 à 6) ; R54, R56 (C = 1) ; R137, R139 (C = 0,01) ; R141, R143 (C = 100) ;
-% src/nacre/eval/conforme.py (prédiction conforme : score 1 - p du bon taxon, calibrage sans le lot testé) ;
-% alpha = 0,10 à la classe, 0,25 ensuite (DECISIONS ven 18h) ; écart apparié net pour changer de référence (DECISIONS).
+% src/nacre/eval/conforme.py ; alpha = 0,10 à la classe, 0,25 ensuite (DECISIONS ven 18h).
 \begin{frame}
   \titre{Pourquoi une régression logistique : simple, et elle dit si elle est sûre}
-  \begin{columns}[c, onlytextwidth]
-    \column{.36\textwidth}
-      \includegraphics[width=\linewidth]{figures/classifieurs.pdf}
-      \figleg{Autres classifieurs essayés.}{En foncé, celui retenu.}
-    \column{.60\textwidth}
-      \small
-      \begin{points}
-        \item \textbf{Le modèle} : une régression logistique multinomiale (softmax) par niveau, sur les 768 nombres de chaque image ; un coquillage reçoit la moyenne de ses images.
-        \item \textbf{Le réglage} : une régularisation L2, laissée par défaut ($C = 1$) ; à $C = 0{,}01$ ou $100$, aucun écart net.
-        \item \textbf{L'hésitation} : la prédiction conforme. Un seuil calibré sur les autres lots garde le bon taxon 9 fois sur 10 à la classe, 3 fois sur 4 ensuite ; s'il reste plusieurs taxons, il s'arrête au niveau au-dessus.
-        \item \textbf{La comparaison} : validation croisée par lot, balanced accuracy, intervalle par bootstrap ; on ne change de modèle que sur un écart net.
-      \end{points}
-  \end{columns}
+  {\centering\includegraphics[height=.68\textheight, width=.9\linewidth, keepaspectratio]{figures/classifieurs.pdf}\par}
+  \figleg{Classifieurs essayés.}{En foncé, celui retenu.}
 \end{frame}
