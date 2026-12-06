@@ -1,0 +1,18 @@
+% VERSION COURTE de 28-impacts-alternatives : sans la ligne « un grossissement suffit à la classe », qui contredisait le modèle livré
+% (il lit les trois grossissements, réunis dans un seul score ; diapo « Ce qu'il faut retenir »).
+\begin{frame}
+  \titre{À chaque choix, nous avons écarté l'option la plus coûteuse}
+  \centering
+  \vspace{6mm}
+  \begin{tikzpicture}
+    \node[titrebloc] at (0, 7mm) {Retenu};
+    \node[titrebloc] at (84mm, 7mm) {Écarté};
+    \foreach \r/\a/\g/\y in {
+        {Réseau utilisé tel quel}/{Réseau ré-entraîné}/{mêmes erreurs ; une heure de calcul en moins par niveau}/0,
+        {Deux angles d'éclairage}/{Dix angles}/{même résultat ; cinq fois moins de photos}/-16}{
+      \node[appris, sanscesure, text width=34mm, minimum height=10mm, font=\small] (r) at (0, \y mm) {\textbf{\r}};
+      \node[bloc, sanscesure, draw=clair, text=gris, text width=34mm, minimum height=10mm, font=\small] (a) at (84mm, \y mm) {\a};
+      \draw[gris, line width=0.5pt, {Stealth[length=4pt]}-] (r.east) -- (a.west) node[midway, above, font=\scriptsize, text=nuit, text width=38mm, align=center, sanscesure] {\g};}
+  \end{tikzpicture}\par
+  \retenir{Moins d'images à prendre, c'est aussi moins de temps au microscope pour les restaurateurs.}
+\end{frame}
