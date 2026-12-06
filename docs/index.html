@@ -30,8 +30,13 @@ p{margin:0}a{color:var(--ok)}
 .hero p.lead{font-size:clamp(18px,2vw,21px);max-width:34ch;margin:22px 0 30px}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .shell{position:relative;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(127,209,196,.25)}
-.shell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s linear}
-.shell img.on{opacity:1}
+.shell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;transition:opacity .55s ease-in-out}
+.shell img.on{opacity:1;z-index:2}.shell img.prev{opacity:1;z-index:1;transition:none}
+.slogan{font-family:'Instrument Serif',serif;font-size:clamp(26px,3.4vw,40px);line-height:1.15;color:var(--ok);margin:14px 0 4px;max-width:30ch}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.qs div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#0b1013}
+.qs span{display:block;font-size:12.5px;color:var(--mute)}.qs b{display:block;font-size:17px;margin-top:3px}
+@media(max-width:700px){.qs{grid-template-columns:minmax(0,1fr)}}
 .angle{display:flex;align-items:center;gap:14px;margin-top:14px}
 .angle input{flex:1;accent-color:var(--ok);height:44px}
 .angle b{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
@@ -168,7 +173,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   </div>
 </div></section>
 <section class="band"><div class="wrap">
-  <h2>Ce qui la distingue&nbsp;: elle sait où s'arrêter</h2>
+  <h2>Ce qu'il faut retenir</h2>
+  <p class="slogan">Quand il hésite, il s'arrête au niveau au-dessus au lieu de se tromper.</p>
   <p class="mute" style="margin-top:10px;max-width:70ch">Chaque chiffre est mesuré sur des coquillages que le modèle n'a jamais vus, un lot entier mis de côté à chaque fois.</p>
   <div class="nums">
     <div><b>0,93</b><span class="small">score pour trouver la classe d'un coquillage jamais vu</span></div>
@@ -177,6 +183,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <div><b>≈ 0,4 Wh</b><span class="small">par coquillage en production, soit une ampoule LED allumée 2 minutes</span></div>
   </div>
   <p class="cap" style="margin-top:14px">Balanced accuracy sur les 28 coquillages étiquetés (hasard&nbsp;: 0,50 à la classe, 0,33 à l'ordre). Calcul&nbsp;: 956 s pour les 981 images&nbsp;; énergie&nbsp;: 150 W supposés × 956 s, puis 9 images par coquillage.</p>
+  <h3 style="margin-top:34px">Les six questions du sujet</h3>
+  <div class="qs">
+    <div><span>1. Microscope ou lumière&nbsp;?</span><b>Micro + lumière pour affiner</b></div>
+    <div><span>2. Quels grossissements&nbsp;?</span><b>Les trois, un seul score</b></div>
+    <div><span>3. Quelles images de lumière&nbsp;?</span><b>Deux angles&nbsp;: 40°, 50°</b></div>
+    <div><span>4. Jusqu'à quel niveau&nbsp;?</span><b>Classe 0,93 · ordre 0,81</b></div>
+    <div><span>5. Incohérences&nbsp;?</span><b>«&nbsp;Pteriida&nbsp;» périmé (WoRMS)</b></div>
+    <div><span>6. Peu de données&nbsp;?</span><b>Modèle simple, testé par lot</b></div>
+  </div>
 </div></section>
 
 <section class="band" style="background:#0a0e11"><div class="wrap">
@@ -229,15 +244,15 @@ const COUL = {'Gastéropode':'#5a9cff','Bivalve':'#ff9a4a','Lepetellida':'#5a9cf
 let rangVue = 'Classe';
 const JURY = {'6_1':[-31.5,-8.2],'14_1':[0.6,6.0],'16_1':[2.3,7.8],'20_6':[-19.3,14.4]};
 const $ = id => document.getElementById(id);
-const imgs = (box, s) => { box.innerHTML = A.map((a,i) => `<img src="img/${s}_a${a}.jpg" alt="" class="${i?'':'on'}" loading="${i?'lazy':'eager'}">`).join(''); return [...box.querySelectorAll('img')]; };
+const imgs = (box, s) => { box.innerHTML = A.map((a,i) => `<img src="img/${s}_a${a}.jpg" alt="" class="${i?'':'on'}" decoding="async">`).join(''); return [...box.querySelectorAll('img')]; };
 
 /* écran 1 : la lumière tourne */
 const heroImgs = imgs($('hero'), '20_5');
 let k = 0, auto = !reduit, minuteur;
-const montre = (els, i) => els.forEach((e,j) => e.classList.toggle('on', j === i));
+const montre = (els, i) => { if (els[i].classList.contains('on')) return; els.forEach((e,j) => { const etait = e.classList.contains('on'); e.classList.toggle('on', j === i); e.classList.toggle('prev', j !== i && etait); }); };
 const pose = i => { k = i; montre(heroImgs, i); $('ang').value = i; $('angv').textContent = (i*10) + '°'; };
 const tourne = () => { if (!auto) return; pose((k+1) % 10); };
-minuteur = setInterval(tourne, 420);
+minuteur = setInterval(tourne, 650);
 $('ang').addEventListener('input', e => { auto = false; pose(+e.target.value); });
 
 /* cartes */
@@ -292,7 +307,7 @@ function lumiere(c) {
     <p style="font-size:13.5px;margin-top:6px">${c.lumiere.verdict}</p>`;
   const a = imgs($('l-a'), c.id), b = imgs($('l-b'), '20_5');
   let j = 0;
-  if (!reduit) lumMin = setInterval(() => { j = (j+1) % 10; montre(a, j); montre(b, j); }, 420);
+  if (!reduit) lumMin = setInterval(() => { j = (j+1) % 10; montre(a, j); montre(b, j); }, 650);
   requestAnimationFrame(() => { $('light').classList.add('on'); setTimeout(() => { const m = $('mk'); if (m) m.style.left = pos(c.lumiere.indice) + '%'; }, 120); });
 }
 $('cards').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) identifie(CO.find(c => c.id === b.dataset.id)); });
