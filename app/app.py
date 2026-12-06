@@ -108,6 +108,8 @@ st.title("Identification de la nacre")
 st.caption("Déposez un dossier d'images micro (et macro) avec son tableau .csv : le modèle rend, rang par rang, le taxon retenu, sa probabilité et ce qui l'a fait s'arrêter.")
 
 st.markdown('<div class="etape">1 · Données à identifier</div>', unsafe_allow_html=True)
+st.info("Mettez en premier le coquillage 20_6 : c'est le plus renseigné (images micro et macro), il donne les résultats "
+        "les plus détaillés. Vous pouvez ensuite mettre les autres coquillages.", icon="💡")
 onglet_local, onglet_depot = st.tabs(["Dossier sur cet ordinateur", "Déposer un dossier"])
 
 with onglet_local:

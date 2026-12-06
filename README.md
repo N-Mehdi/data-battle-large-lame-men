@@ -36,6 +36,9 @@ première utilisation.
 
 ## Utiliser le modèle : l'interface
 
+**Conseil :** dans l'interface, mettez en premier le coquillage 20_6. C'est le plus renseigné (images micro et macro),
+donc celui qui donne les résultats les plus détaillés. Vous pouvez ensuite mettre les autres coquillages.
+
 ```bash
 uv run streamlit run app/app.py
 ```
