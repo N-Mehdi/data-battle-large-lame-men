@@ -36,49 +36,62 @@ p{margin:0}a{color:var(--ok)}
 .angle input{flex:1;accent-color:var(--ok);height:44px}
 .angle b{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
 .cap{font-size:14px;color:var(--mute);margin-top:4px}
-/* démo */
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
-.card:hover{transform:translateY(-2px)}.card[aria-pressed=true]{border-color:var(--ok)}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;display:block;margin-bottom:10px}
-.card b{display:block}.card span{font-size:14px;color:var(--mute)}
-.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2vw,24px)}
-.micro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 10px}
-.mi{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#000}
+/* démo : tableau de bord */
+.dash{padding-top:clamp(28px,3vw,44px);padding-bottom:clamp(28px,3vw,44px)}
+.dtop{display:flex;flex-wrap:wrap;align-items:end;gap:14px 28px;margin-bottom:16px}
+.dtop h2{font-size:clamp(30px,3.4vw,42px)}
+.dtop p{flex:1 1 320px;font-size:14px}
+.cards{display:flex;flex-wrap:wrap;gap:10px}
+.card{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 14px 6px 6px;color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-height:52px;transition:border-color .2s}
+.card[aria-pressed=true]{border-color:var(--ok);background:#13201f}
+.card img{width:44px;height:40px;object-fit:cover;border-radius:7px;display:block}
+.card b{display:block;font-size:15px;line-height:1.2}.card span{font-size:12.5px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ph h3{font-size:21px}
+.ph .sub{font-size:13px;color:var(--mute)}
+.micro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mi{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:#000}
 .mi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mi img.t{opacity:0;transition:opacity .8s}.voir .mi img.t{opacity:1}
 .mi .scan{position:absolute;top:0;bottom:0;width:30%;left:-30%;background:linear-gradient(90deg,transparent,rgba(127,209,196,.35),transparent)}
 .scanning .scan{animation:scan 1.1s ease-in-out}
 @keyframes scan{to{left:100%}}
-.mi i{position:absolute;left:8px;bottom:6px;font-style:normal;font-size:13px;background:rgba(0,0,0,.6);padding:1px 7px;border-radius:6px}
-.legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;color:var(--mute)}
-.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.toggle{display:flex;gap:8px;margin-left:auto}
-.toggle button{min-height:38px;padding:0 14px;font-size:14px}
+.mi i{position:absolute;left:5px;bottom:4px;font-style:normal;font-size:12px;background:rgba(0,0,0,.6);padding:0 6px;border-radius:5px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:12.5px;color:var(--mute);margin-top:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.toggle{display:flex;gap:6px;margin-left:auto}
+.toggle button{min-height:34px;padding:0 12px;font-size:13px}
 .toggle button[aria-pressed=true]{background:var(--ink);color:#07090b}
-.key{list-style:none;margin:14px 0 0;padding:0}
-.key li{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.4em;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);opacity:.18;transition:opacity .5s}
-.key li.on{opacity:1}
-.key .rk{font-size:13px;color:var(--mute)}
-.key .tx{font-size:18px;font-weight:600}.key .tx small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
-.bar{height:6px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
-.bar span{display:block;height:100%;width:0;background:var(--ok);border-radius:6px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.key .p{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-.key li.stop .tx{color:var(--stop)}.key li.stop .bar span{background:var(--stop)}
-s{color:var(--stop)}
-.answer{margin-top:16px;padding:14px 16px;border-radius:12px;background:#0b1013;border:1px solid var(--line);opacity:0;transition:opacity .6s}
+.sep{border-top:1px solid var(--line);margin:14px 0 12px}
+.light{opacity:0;transition:opacity .6s}.light.on{opacity:1}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.duo .shell{aspect-ratio:4/3;border-radius:8px;box-shadow:none}
+.duo .cap{margin:2px 0 0;font-size:12px}
+.gauge{position:relative;height:14px;margin:26px 0 4px;background:linear-gradient(90deg,#2a3238,#3a4a4e 35%,var(--ok));border-radius:7px}
+.gauge .th{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.gauge .th::after{content:"seuil 4,3";position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;color:var(--mute)}
+.gauge .mk{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3px solid var(--panel);transition:left 1s}
+.nolight{font-size:13px;color:var(--mute)}
+.carte{position:relative;aspect-ratio:5/4;border-radius:10px;overflow:hidden;background:#0b1013}
+.carte canvas,.carte svg{position:absolute;inset:0;width:100%;height:100%}
+.formule{font-family:"Instrument Serif",serif;font-size:19px;margin-top:8px}
+.rang{opacity:.15;transition:opacity .5s;padding:6px 0 7px;border-top:1px solid var(--line)}
+.rang.on{opacity:1}
+.rang .rh{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute)}
+.rang .rh b{color:var(--ok);font-weight:600}.rang.stop .rh b{color:var(--stop)}
+.row{display:grid;grid-template-columns:7.6em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:13.5px;line-height:1.35}
+.row.top{font-weight:600}.row:not(.top){color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:#5d6a70;border-radius:6px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.row.top .bar span{background:var(--ok)}
+.row .p{text-align:right;font-variant-numeric:tabular-nums}
+.rang.stop .stopmsg{font-size:13.5px;color:var(--stop);font-weight:600}
+.answer{margin-top:10px;padding:10px 12px;border-radius:10px;background:#0b1013;border:1px solid var(--line);opacity:0;transition:opacity .6s}
 .answer.on{opacity:1}
-.answer .path{font-family:"Instrument Serif",serif;font-size:clamp(22px,2.6vw,30px);line-height:1.2}
-.light{margin-top:18px;opacity:0;transition:opacity .6s}.light.on{opacity:1}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.duo .shell{aspect-ratio:3/2;border-radius:10px;box-shadow:none}
-.duo .cap{margin:4px 0 0}
-.gauge{position:relative;height:30px;margin:40px 0 6px;background:linear-gradient(90deg,#2a3238,#3a4a4e 35%,var(--ok));border-radius:8px}
-.gauge .th{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink)}
-.gauge .th::after{content:"seuil 4,3";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap;color:var(--mute)}
-.gauge .mk{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:3px solid var(--bg);transition:left 1s}
-.refs{margin-top:14px;font-size:14px;color:var(--mute)}
+.answer .path{font-family:"Instrument Serif",serif;font-size:22px;line-height:1.2}
+.refs{margin-top:8px;font-size:12.5px;color:var(--mute)}
 .refs b{color:var(--ink);font-weight:600}
 /* chiffres */
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:28px}
@@ -89,21 +102,11 @@ s{color:var(--stop)}
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px;counter-reset:f}
 .flow .panel h3{margin:6px 0 8px}
 .flow .tag{font-size:13px;color:var(--ok);font-weight:600}
-.agent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:28px}
-.loop{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;margin:0 auto}
-.loop svg{position:absolute;inset:0;width:100%;height:100%}
-.lr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
-.carte{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#0b1013;margin-top:12px}
-.carte canvas,.carte svg{position:absolute;inset:0;width:100%;height:100%}
-.pr h4{margin:16px 0 6px;font-size:13px;color:var(--mute);font-weight:600}
-.pr .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
-.pr .row .bar{margin:0;height:8px}.pr .row .p{text-align:right;font-variant-numeric:tabular-nums}
-.pr .row.top{color:var(--ink);font-weight:600}.pr .row:not(.top){color:var(--mute)}
-.formule{font-family:"Instrument Serif",serif;font-size:22px;margin:10px 0 4px}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
-@media(max-width:900px){.hero,.stage,.lr{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.flow,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(2){border-right:0}}
-@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.flow,.nums{grid-template-columns:minmax(0,1fr)}.nums div{border-right:0}.key li{grid-template-columns:4.6em minmax(0,1fr) 3em}.toggle{margin-left:0}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .c{grid-column:1/-1}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}.flow,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(2){border-right:0}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.card{flex:1 1 45%}.flow,.nums{grid-template-columns:minmax(0,1fr)}.nums div{border-right:0}.toggle{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -123,41 +126,37 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   </div>
 </div></header>
 
-<section class="band" id="demo" style="background:#0a0e11"><div class="wrap">
-  <h2>Essayez&nbsp;: choisissez un coquillage</h2>
-  <p class="mute" style="margin-top:10px;max-width:70ch">Les quatre coquillages du jury, que le modèle n'a jamais vus. Les réponses sont celles calculées par notre modèle sur leurs vraies images&nbsp;; la page les rejoue.</p>
-  <div class="cards" id="cards"></div>
-  <div class="stage">
-    <div class="panel" id="vue">
-      <div class="legend"><span id="titre-vue" style="color:var(--ink);font-weight:600"></span>
-        <div class="toggle"><button class="btn" id="b-img" aria-pressed="true">Image</button><button class="btn" id="b-vote" aria-pressed="false">Ce que regarde le modèle</button></div></div>
+<section class="band dash" id="demo" style="background:#0a0e11"><div class="wrap">
+  <div class="dtop">
+    <h2>Essayez&nbsp;: choisissez un coquillage</h2>
+    <p class="mute">Les quatre coquillages du jury, que le modèle n'a jamais vus. Les réponses sont celles calculées par notre modèle sur leurs vraies images&nbsp;; la page les rejoue.</p>
+  </div>
+  <div class="cards" id="cards" style="margin-bottom:14px"></div>
+  <div class="grid">
+    <div class="panel a" id="vue">
+      <div class="ph"><h3>Au microscope</h3><span class="sub" id="titre-vue"></span>
+        <div class="toggle"><button class="btn" id="b-img" aria-pressed="true">Image</button><button class="btn" id="b-vote" aria-pressed="false">Votes</button></div></div>
       <div class="micro" id="micro"></div>
-      <div class="legend"><span><span class="dot" style="background:var(--blue)"></span>carré qui vote gastéropode</span><span><span class="dot" style="background:var(--orange)"></span>carré qui vote bivalve</span></div>
-      <p class="cap" style="margin-top:8px">Chaque image est découpée en carrés de 224 pixels&nbsp;; chaque carré vote. Trois grossissements&nbsp;: ×200, ×500, ×1500.</p>
+      <div class="legend"><span><span class="dot" style="background:var(--blue)"></span>carré qui vote gastéropode</span><span><span class="dot" style="background:var(--orange)"></span>carré qui vote bivalve</span><span>16 carrés de 224 px par image</span></div>
+      <div class="sep"></div>
+      <div class="ph" style="margin-bottom:6px"><h3>Sous la lumière</h3></div>
       <div class="light" id="light"></div>
     </div>
-    <div class="panel">
-      <h3>La réponse, rang par rang</h3>
-      <ul class="key" id="key"></ul>
+    <div class="panel b">
+      <div class="ph"><h3>La régression logistique</h3></div>
+      <div class="carte" id="carte"><canvas id="champ"></canvas><svg id="pts"></svg></div>
+      <div class="legend"><span>▲ gastéropode</span><span>● bivalve</span><span style="color:var(--ink)">◎ le coquillage choisi</span><span>╌ frontière à 0,5</span></div>
+      <p class="formule">probabilité = 1 / (1 + e<sup>−score</sup>)</p>
+      <p class="mute" style="font-size:12.5px">Illustration sur les deux axes de l'ACP. La vraie régression fait pareil avec les 768 nombres que le réseau tire de chaque image&nbsp;; ses poids sont la seule chose apprise sur les 28 coquillages.</p>
+    </div>
+    <div class="panel c">
+      <div class="ph"><h3>La réponse, rang par rang</h3></div>
+      <div id="key"></div>
       <div class="answer" id="answer"></div>
       <div class="refs" id="refs"></div>
     </div>
   </div>
-  <div class="panel lr">
-    <div>
-      <h3>Dans la tête de la régression logistique</h3>
-      <p class="mute small" style="margin-top:8px">Chaque coquillage de référence est un point. La régression trace une frontière entre gastéropodes et bivalves&nbsp;; plus un coquillage en est loin, plus elle est sûre. Ici, une illustration sur les deux axes principaux de l'ACP&nbsp;: la vraie régression fait la même chose avec les 768 nombres que le réseau tire de chaque image.</p>
-      <div class="carte" id="carte"><canvas id="champ"></canvas><svg id="pts"></svg></div>
-      <div class="legend" style="margin-top:10px"><span>▲ gastéropode de référence</span><span>● bivalve de référence</span><span style="color:var(--ink)">◎ le coquillage choisi</span><span>── frontière (probabilité 0,5)</span></div>
-    </div>
-    <div class="pr">
-      <p class="formule">probabilité = 1 / (1 + e<sup>−score</sup>)</p>
-      <p class="mute small">Le score est une somme pondérée des 768 nombres&nbsp;; les poids sont la seule chose apprise sur les 28 coquillages. Voici ce que la vraie régression répond pour <b id="pr-nom" style="color:var(--ink)"></b>, à chaque rang&nbsp;:</p>
-      <div id="pr"></div>
-    </div>
-  </div>
 </div></section>
-
 <section class="band"><div class="wrap">
   <h2>Ce qui la distingue&nbsp;: elle sait où s'arrêter</h2>
   <p class="mute" style="margin-top:10px;max-width:70ch">Chaque chiffre est mesuré sur des coquillages que le modèle n'a jamais vus, un lot entier mis de côté à chaque fois.</p>
@@ -201,6 +200,7 @@ const CO = [
    rangs:[['Classe','Gastéropode',.66],['Ordre','Lepetellida',.72,'confirmé par la lumière'],['Famille','Haliotidae',.88],['Genre','Haliotis',.97]],
    refs:'troque (lot 20, ind. 4) 0,61 · ormeau (lot 17, ind. 1) 0,58 · ormeau (lot 13, ind. 1) 0,46'}
 ];
+let choisi = null;
 const etiq = c => `${c.nom} (lot ${c.lot}, individu ${c.ind})`;
 /* probabilités de la vraie régression (reports/predictions_jury_probas.csv) */
 const PROBAS = {
@@ -226,36 +226,37 @@ minuteur = setInterval(tourne, 420);
 $('ang').addEventListener('input', e => { auto = false; pose(+e.target.value); });
 
 /* cartes */
-$('cards').innerHTML = CO.map(c => `<button class="card" data-id="${c.id}" aria-pressed="false"><img src="img/${c.id}_m1.jpg" alt=""><b>${c.nom}</b><span>lot ${c.lot}, individu ${c.ind} · ${c.lumiere ? 'micro + lumière' : 'microscope'}</span></button>`).join('');
+$('cards').innerHTML = CO.map(c => `<button class="card" data-id="${c.id}" aria-pressed="false"><img src="img/${c.id}_m1.jpg" alt=""><span><b>${c.nom}</b><span>lot ${c.lot}, individu ${c.ind}</span></span></button>`).join('');
 
 let jeton = 0;
 const attends = ms => new Promise(r => setTimeout(r, reduit ? 0 : ms));
+const fr = p => String(p.toFixed(2)).replace('.', ',');
 async function identifie(c) {
   const moi = ++jeton;
   document.querySelectorAll('.card').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === c.id));
-  $('titre-vue').textContent = etiq(c) + ' · au microscope';
-  regression(c);
+  $('titre-vue').textContent = etiq(c);
+  choisi = c; dessine();
   $('micro').innerHTML = ['×200','×500','×1500'].map((g,i) => `<div class="mi"><img src="img/${c.id}_m${i}.jpg" alt="Nacre ${g}"><img class="t" src="img/${c.id}_t${i}.jpg" alt="Votes des carrés ${g}"><span class="scan"></span><i>${g}</i></div>`).join('');
   vote(false);
-  $('key').innerHTML = c.rangs.map(r => `<li class="${r[2]===null && !r[1] ? 'stop' : ''}"><span class="rk">${r[0]}</span><span class="tx">${r[1] ? `<i>${r[1]}</i>` : 'Je ne sais pas'}<small>${r[3] || (NOMS[r[1]] || '')}</small><span class="bar"><span></span></span></span><span class="p">${r[2] ? String(r[2].toFixed(2)).replace('.',',') : ''}</span></li>`).join('')
-    + (c.rangs.length === 4 ? `<li class="stop"><span class="rk">Espèce</span><span class="tx">Je ne sais pas<small>trop peu d'exemples pour vérifier</small><span class="bar"><span></span></span></span><span class="p"></span></li>` : '');
+  const P = PROBAS[c.id];
+  $('key').innerHTML = c.rangs.map(([rang, taxon, p, note]) => `<div class="rang"><div class="rh"><span>${rang}${note ? ' · ' + note : ''}</span><b>tranché</b></div>`
+      + Object.entries(P[rang]).sort((x, y) => y[1] - x[1]).map(([nom, q], i) => `<div class="row ${i ? '' : 'top'}"><span><i>${nom}</i></span><span class="bar"><span data-w="${(q * 100).toFixed(1)}"></span></span><span class="p">${fr(q)}</span></div>`).join('') + `</div>`).join('')
+    + `<div class="rang stop"><div class="rh"><span>Espèce</span><b>arrêt</b></div><div class="stopmsg">Je ne sais pas&nbsp;: trop peu d'exemples pour vérifier</div></div>`;
   $('answer').className = 'answer'; $('light').className = 'light'; $('light').innerHTML = ''; $('refs').innerHTML = '';
   $('vue').classList.remove('scanning'); void $('vue').offsetWidth; $('vue').classList.add('scanning');
   await attends(1100); if (moi !== jeton) return;
   vote(true);
-  if (c.lumiere) lumiere(c);
-  const lis = [...$('key').children];
-  for (let i = 0; i < lis.length; i++) {
-    await attends(i === 1 && c.lumiere ? 1100 : 520); if (moi !== jeton) return;
-    lis[i].classList.add('on');
-    const r = c.rangs[i]; const b = lis[i].querySelector('.bar span');
-    b.style.width = r && r[2] ? (r[2]*100) + '%' : (r && r[1] ? '100%' : '100%');
+  lumiere(c);
+  const blocs = [...$('key').children];
+  for (let i = 0; i < blocs.length; i++) {
+    await attends(i === 1 && c.lumiere ? 900 : 450); if (moi !== jeton) return;
+    blocs[i].classList.add('on');
+    blocs[i].querySelectorAll('[data-w]').forEach(b => b.style.width = b.dataset.w + '%');
   }
-  await attends(400); if (moi !== jeton) return;
-  const chemin = c.rangs.filter(r => r[1]).map(r => `<i>${r[1]}</i>`).join(' › ');
-  $('answer').innerHTML = `<div class="mute small">Réponse rendue</div><div class="path">${chemin}</div>${c.verite ? `<p class="small" style="margin-top:8px;color:var(--ok)">${c.verite}</p>` : `<p class="small mute" style="margin-top:8px">Au-delà, le modèle s'arrête plutôt que de deviner.</p>`}`;
+  await attends(300); if (moi !== jeton) return;
+  $('answer').innerHTML = `<div class="mute" style="font-size:12.5px">Réponse rendue · au-delà, il s'arrête plutôt que de deviner</div><div class="path">${c.rangs.map(r => `<i>${r[1]}</i>`).join(' › ')}</div>`;
   $('answer').classList.add('on');
-  $('refs').innerHTML = `<b>Les plus ressemblants dans la référence&nbsp;:</b> ${c.refs}`;
+  $('refs').innerHTML = `<b>Les plus ressemblants&nbsp;:</b> ${c.refs}`;
 }
 function vote(on) { $('vue').classList.toggle('voir', on); $('b-vote').setAttribute('aria-pressed', on); $('b-img').setAttribute('aria-pressed', !on); }
 $('b-img').addEventListener('click', () => vote(false));
@@ -263,23 +264,25 @@ $('b-vote').addEventListener('click', () => vote(true));
 
 let lumMin;
 function lumiere(c) {
+  clearInterval(lumMin);
+  if (!c.lumiere) {
+    $('light').innerHTML = `<p class="nolight">Pas de photos sous les dix éclairages pour ce coquillage&nbsp;: la réponse vient du microscope seul. Essayez Jury 4.</p>`;
+    $('light').classList.add('on'); return;
+  }
   const pos = v => Math.min(96, Math.max(4, v / 12 * 100));
-  $('light').innerHTML = `<h3 style="margin-bottom:10px">Le test de la lumière</h3>
-    <div class="duo"><div><div class="shell" id="l-a"></div><p class="cap">Ce coquillage, sous la lumière qui tourne</p></div><div><div class="shell" id="l-b"></div><p class="cap">Un ormeau de référence</p></div></div>
-    <div class="gauge" aria-label="Indice d'iridescence ${String(c.lumiere.indice).replace('.',',')}, seuil 4,3"><span class="th" style="left:${pos(4.3)}%"></span><span class="mk" id="mk" style="left:4%;background:${c.lumiere.indice > 4.3 ? 'var(--ok)' : 'var(--stop)'}"></span></div>
-    <div class="legend" style="justify-content:space-between"><span>terne</span><span>indice d'iridescence&nbsp;: <b style="color:var(--ink)">${String(c.lumiere.indice).replace('.',',')}</b></span><span>irisée</span></div>
-    <p style="margin-top:10px">${c.lumiere.verdict}</p>`;
+  $('light').innerHTML = `<div class="duo"><div><div class="shell" id="l-a"></div><p class="cap">ce coquillage</p></div><div><div class="shell" id="l-b"></div><p class="cap">un ormeau de référence</p></div></div>
+    <div class="gauge" aria-label="Indice d'iridescence ${fr(c.lumiere.indice).slice(0, -1)}, seuil 4,3"><span class="th" style="left:${pos(4.3)}%"></span><span class="mk" id="mk" style="left:4%;background:${c.lumiere.indice > 4.3 ? 'var(--ok)' : 'var(--stop)'}"></span></div>
+    <div class="legend" style="justify-content:space-between;margin-top:2px"><span>terne</span><span>iridescence&nbsp;: <b style="color:var(--ink)">${String(c.lumiere.indice).replace('.', ',')}</b></span><span>irisée</span></div>
+    <p style="font-size:13.5px;margin-top:6px">${c.lumiere.verdict}</p>`;
   const a = imgs($('l-a'), c.id), b = imgs($('l-b'), '20_5');
-  let j = 0; clearInterval(lumMin);
+  let j = 0;
   if (!reduit) lumMin = setInterval(() => { j = (j+1) % 10; montre(a, j); montre(b, j); }, 420);
   requestAnimationFrame(() => { $('light').classList.add('on'); setTimeout(() => { const m = $('mk'); if (m) m.style.left = pos(c.lumiere.indice) + '%'; }, 120); });
 }
 $('cards').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) identifie(CO.find(c => c.id === b.dataset.id)); });
-
 /* vue de la régression logistique */
 const X0 = -36, X1 = 22, Y0 = -24, Y1 = 34;
 const sig = z => 1 / (1 + Math.exp(-z));
-let choisi = null;
 function dessine() {
   const box = $('carte'), cv = $('champ'), W = box.clientWidth, H = box.clientHeight;
   if (!W) return;
@@ -305,17 +308,11 @@ function dessine() {
     const [x, y] = JURY[choisi.id], p = sig(LR.a[0] * x + LR.a[1] * y + LR.b);
     const X = sx(x), Y = sy(y), droite = X < W * .6;
     svg += `<circle cx="${X}" cy="${Y}" r="15" fill="none" stroke="#ece8df" stroke-width="2"><animate attributeName="r" values="11;17;11" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="${X}" cy="${Y}" r="6" fill="#ece8df"/>`;
-    svg += `<text x="${droite ? X + 22 : X - 22}" y="${Y + 5}" text-anchor="${droite ? 'start' : 'end'}" fill="#ece8df" font-size="14" font-weight="600" font-family="Manrope">${choisi.nom} · gastéropode à ${String(p.toFixed(2)).replace('.', ',')}</text>`;
+    svg += `<text x="${droite ? X + 22 : X - 22}" y="${Y + 5}" text-anchor="${droite ? 'start' : 'end'}" fill="#ece8df" font-size="13" font-weight="600" font-family="Manrope">${choisi.nom} · gastéropode à ${String(p.toFixed(2)).replace('.', ',')}</text>`;
   }
   $('pts').setAttribute('viewBox', `0 0 ${W} ${H}`); $('pts').innerHTML = svg;
 }
 const roCarte = new ResizeObserver(dessine); roCarte.observe($('carte'));
-function regression(c) {
-  choisi = c; dessine();
-  $('pr-nom').textContent = etiq(c);
-  $('pr').innerHTML = Object.entries(PROBAS[c.id]).map(([rang, t]) => `<h4>${rang}</h4>` + Object.entries(t).sort((a, b) => b[1] - a[1]).map(([nom, p], i) =>
-    `<div class="row ${i ? '' : 'top'}"><span><i>${nom}</i></span><span class="bar"><span style="width:${(p * 100).toFixed(1)}%;${i ? 'background:#5d6a70' : ''}"></span></span><span class="p">${String(p.toFixed(2)).replace('.', ',')}</span></div>`).join('')).join('');
-}
 identifie(CO[3]);
 }
 </script>
