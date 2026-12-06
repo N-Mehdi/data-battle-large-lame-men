@@ -1,6 +1,6 @@
 """Évalue la recette du modèle par coquillage, en mettant chaque lot de côté à son tour.
 
-    PYTHONPATH=src python scripts/evaluer.py --racine <jeu à 28 coquillages> --cache cache
+    uv run python scripts/evaluer.py --racine <jeu à 28 coquillages> --cache cache
 
 Pour chaque rang : exactitude équilibrée avec son intervalle (bootstrap sur les coquillages), nombre de coquillages
 justes et liste des coquillages mal lus. Rien n'est écrit : c'est une lecture, pas un entraînement.

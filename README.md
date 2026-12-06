@@ -22,11 +22,10 @@ la disposition attendue est décrite dans [data/README.md](data/README.md).
 
 ## Installation
 
-Python 3.13.
+Avec [uv](https://docs.astral.sh/uv/), qui installe Python 3.13 et les dépendances aux versions verrouillées dans `uv.lock` :
 
 ```bash
-python -m venv .venv
-.venv/bin/pip install -r requirements.txt
+uv sync
 ```
 
 Le réseau de description (DINOv2 avec registres, version base, environ 350 Mo) est téléchargé depuis Hugging Face à la
@@ -35,10 +34,11 @@ première utilisation.
 ## Utiliser le modèle : l'interface
 
 ```bash
-.venv/bin/streamlit run app/app.py --theme.base light
+uv run streamlit run app/app.py
 ```
 
-1. Indiquer un dossier d'images (ou le déposer) ; `data/dataset_jury` est proposé par défaut. Format attendu : `micro/<coquillage>/*.tif`, éventuellement
+1. Indiquer un dossier d'images ; `data/dataset_jury` est proposé par défaut. On peut aussi déposer un dossier dans la
+   page : les fichiers sont alors copiés, ce qui est lent au-delà de quelques centaines de Mo (le jeu du jury pèse 7 Go). Format attendu : `micro/<coquillage>/*.tif`, éventuellement
    `macro/<coquillage>/*.tif`, et un tableau `.csv` avec une ligne par image (colonnes `lot`, `individu`, `dossier`,
    `sous_dossier`, `nom_image`, `grossissement`, et pour la macro `angle_illumination`, `vitesse_obturation_(s)`, `ouverture`).
    Sans tableau, chaque sous-dossier est lu comme un coquillage.
@@ -51,7 +51,7 @@ dans `../app_travail/` : changer de réglage ensuite est immédiat.
 ## Utiliser le modèle : en ligne de commande
 
 ```bash
-PYTHONPATH=src python -m nacre.taxo.pipeline predire --modele modeles/nacre_micro_28.joblib \
+uv run python -m nacre.taxo.pipeline predire --modele modeles/nacre_micro_28.joblib \
     --racine data/dataset_jury --cache cache/a_identifier --monde-clos --sortie sorties/predictions.csv
 ```
 
@@ -61,13 +61,13 @@ Il faut le jeu `dataset_etudiants` fourni par les organisateurs, déposé dans `
 
 ```bash
 # 1. Jeu à 28 coquillages : ajoute au tableau les 15 images micro du coquillage 20_3 (envoyées à part).
-python scripts/preparer_donnees.py data/dataset_etudiants data/etudiants_28
+uv run python scripts/preparer_donnees.py data/dataset_etudiants data/etudiants_28
 
 # 2. Description des images micro (environ 1 h 50 sur 12 cœurs sans carte graphique ; fait une seule fois).
-PYTHONPATH=src python -m nacre.micro.cache_dinov2 --racine data/etudiants_28 --cache cache
+uv run python -m nacre.micro.cache_dinov2 --racine data/etudiants_28 --cache cache
 
 # 3. Entraînement et calibrage des seuils (moins d'une minute).
-PYTHONPATH=src python -m nacre.taxo.pipeline entrainer --train data/etudiants_28 --cache-train cache \
+uv run python -m nacre.taxo.pipeline entrainer --train data/etudiants_28 --cache-train cache \
     --macro reports/macro_couleur_angle.csv --sortie modeles/nacre_micro_28.joblib
 ```
 
@@ -76,8 +76,8 @@ Relancé sur les mêmes données, l'entraînement redonne le même modèle (mêm
 ## Évaluer
 
 ```bash
-PYTHONPATH=src python scripts/evaluer.py --racine data/etudiants_28 --cache cache
-PYTHONPATH=src python -m pytest -q tests
+uv run python scripts/evaluer.py --racine data/etudiants_28 --cache cache
+uv run pytest -q
 ```
 
 L'évaluation se fait **par coquillage**, jamais par image, en mettant chaque lot de côté à son tour : un coquillage

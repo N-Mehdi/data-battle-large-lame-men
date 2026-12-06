@@ -1,0 +1,12 @@
+# Réglages de l'interface, lus automatiquement par `streamlit run` lancé depuis la racine du dépôt.
+
+[server]
+maxUploadSize = 4000          # Mo par fichier déposé (200 par défaut)
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1b7f5c"
