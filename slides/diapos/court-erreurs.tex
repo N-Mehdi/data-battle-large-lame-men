@@ -1,0 +1,27 @@
+% VERSION COURTE. Résultat sur 28 coquillages, un carré par coquillage : juste (vert), faux, ou vide quand on ne peut pas vérifier.
+% Sources : R993 (classe, par lot) : 0,93, 2 erreurs sur 28 (10_1, 11_4) ; R995 (ordre, par lot) : 0,81, 4 sur 20 (4_3, 4_4, 20_4, 20_3).
+% Famille et genre : R75 (0,86, 2 sur 13), R77 (1,00, 0 sur 13). Le 28e coquillage n'y change rien : sa famille et son genre
+% ont moins de 3 coquillages, ils ne sont pas appris, et les 13 coquillages vérifiables sont les mêmes.
+% Carré vide : coquillage dont le groupe n'existe que dans son propre lot ; tester sur un lot jamais vu est alors impossible.
+\definecolor{vertjuste}{HTML}{2E7D32}
+\begin{frame}
+  \titre{Sur des coquillages jamais vus : 2 erreurs sur 28 à la classe, 4 sur 20 à l'ordre}
+  \centering
+  \vspace{1mm}
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \node[anchor=west, font=\scriptsize\bfseries, text=gris] at (98, 6) {score};
+    \foreach \niv/\n/\f/\s/\y in {Classe/28/2/{0,93}/0, Ordre/20/4/{0,81}/-8, Famille/13/2/{0,86}/-16, Genre/13/0/{1,00}/-24}{
+      \node[anchor=east, font=\small\bfseries] at (-2, \y) {\niv};
+      \pgfmathtruncatemacro{\juste}{\n-\f}
+      \foreach \i in {1,...,28}{
+        \ifnum\i>\n \draw[clair, line width=0.5pt] ({(\i-1)*3.4+0.25}, \y-1.15) rectangle ++(2.3, 2.3);
+        \else\ifnum\i>\juste \fill[alerte] ({(\i-1)*3.4}, \y-1.4) rectangle ++(2.8, 2.8);
+        \else \fill[vertjuste] ({(\i-1)*3.4}, \y-1.4) rectangle ++(2.8, 2.8); \fi\fi}
+      \node[anchor=west, font=\small\bfseries, text=accent] at (98, \y) {\s};}
+    \fill[vertjuste] (0, -35) rectangle ++(2.8, 2.8); \node[anchor=west, font=\scriptsize] at (4.5, -33.6) {juste};
+    \fill[alerte] (20, -35) rectangle ++(2.8, 2.8); \node[anchor=west, font=\scriptsize] at (24.5, -33.6) {faux};
+    \draw[clair, line width=0.5pt] (40.25, -34.75) rectangle ++(2.3, 2.3); \node[anchor=west, font=\scriptsize] at (44.5, -33.6) {impossible à vérifier : son groupe n'est que dans un seul lot};
+  \end{tikzpicture}\par
+  \vspace{2mm}
+  {\scriptsize\color{gris}Score : balanced accuracy, chaque lot étant mis de côté à tour de rôle (hasard : 0,50 à la classe, 0,33 à l'ordre).\par}
+\end{frame}

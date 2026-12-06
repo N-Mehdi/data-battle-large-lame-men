@@ -1,16 +1,24 @@
-% VERSION COURTE. Le chiffre clé, seul sur sa diapo.
-% Source : reports/paliers.csv (à l'ordre, 19 coquillages vérifiables : 15 réponses tranchées dont 14 justes, 4 arrêts).
-% Chiffres de l'étude à 27 coquillages (testés par lot entier jamais vu), comme sur la conclusion de Mehdi.
+% VERSION COURTE. Les chiffres clés, sur les 28 coquillages étiquetés, chaque lot mis de côté à tour de rôle.
+% Sources : R993 (classe, par lot, 28 coquillages) : 0,93 [0,83-1,00], hasard 0,50 ; R995 (ordre, par lot, 20 vérifiables) : 0,81 [0,63-0,96], hasard 0,33.
+% (L'ancien « 14 / 15 à l'ordre » venait de l'étude à 27 ; avec le 28e coquillage, même règle : 11 sur 15. Choix de l'équipe, 6 déc. : ne garder que les scores à 28.)
 \begin{frame}
-  \titre{Si vous ne retenez qu'un chiffre}
-  \centering
-  \vspace{1mm}
-  {\fontsize{60}{62}\selectfont\bfseries\color{accent}14 / 15\par}
-  \vspace{3mm}
-  {\Large Quand le modèle donne l'ordre d'un coquillage jamais vu,\\il a raison 14 fois sur 15.\par}
-  \vspace{3mm}
-  {\normalsize\color{gris}Les 4 fois où il hésitait, il s'est arrêté au niveau au-dessus, au lieu de se tromper.\par}
+  \titre{Sur un lot que le modèle n'a jamais vu}
+  \vspace{4mm}
+  \begin{columns}[T, onlytextwidth]
+    \column{.48\textwidth}\centering
+      {\fontsize{54}{56}\selectfont\bfseries\color{accent}0,93\par}
+      \vspace{2mm}
+      {\large la classe\par}
+      {\small\color{gris}intervalle à 95 \% : 0,83 à 1,00 ; hasard : 0,50\par}
+    \column{.48\textwidth}\centering
+      {\fontsize{54}{56}\selectfont\bfseries\color{accent}0,81\par}
+      \vspace{2mm}
+      {\large l'ordre\par}
+      {\small\color{gris}intervalle à 95 \% : 0,63 à 0,96 ; hasard : 0,33\par}
+  \end{columns}
+  \vspace{6mm}
+  {\centering\normalsize Quand il hésite, il s'arrête au niveau au-dessus au lieu de se tromper.\par}
   \vfill
-  {\scriptsize\color{gris}Étude à 27 coquillages, chacun testé sur un lot que le modèle n'a jamais vu.\par}
+  {\scriptsize\color{gris}Balanced accuracy sur les 28 coquillages étiquetés, chaque lot mis de côté à tour de rôle.\par}
   \vspace{1.5mm}
 \end{frame}

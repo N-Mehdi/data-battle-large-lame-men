@@ -1,0 +1,26 @@
+% VERSION COURTE. Régression logistique, réglage, condition d'hésitation et méthode de comparaison, écrits en formules.
+% Sources : reports/PIPELINE.md (étapes 4 à 6) ; R54, R56 (C = 1) ; R137, R139 (C = 0,01) ; R141, R143 (C = 100) ;
+% src/nacre/eval/conforme.py (score 1 - p du bon taxon, calibrage sans le lot testé, rang ceil((n+1)(1-alpha))) ;
+% alpha = 0,10 à la classe, 0,25 ensuite (DECISIONS ven 18h) ; écart apparié net pour changer de référence (DECISIONS).
+\begin{frame}
+  \titre{Pourquoi une régression logistique : simple, et elle dit si elle est sûre}
+  \begin{columns}[T, onlytextwidth]
+    \column{.33\textwidth}
+      \vspace{1mm}
+      \includegraphics[width=\linewidth]{figures/classifieurs.pdf}
+      \figleg{Autres classifieurs essayés.}{En foncé, celui retenu.}
+    \column{.63\textwidth}
+      \footnotesize
+      \textbf{Le modèle.} Une image est décrite par $x \in \mathbf{R}^{768}$ ; pour chaque taxon $k$ :
+      \[ p_k(x) = \frac{e^{\,w_k \cdot x + b_k}}{\sum_j e^{\,w_j \cdot x + b_j}} \]
+      \vspace{-1mm}Un coquillage reçoit la moyenne des $p_k$ de ses images.\par\smallskip
+      \textbf{Le réglage.} $\displaystyle\min_{W,\,b}\ \sum_i -\log p_{y_i}(x_i) + \frac{1}{2C}\|W\|^2$, avec $C = 1$.\\
+      $C = 0{,}01$ ou $100$ : classe 0,93 dans les trois cas, ordre 0,80 à 0,85 : dans le bruit.\par\smallskip
+      \textbf{La condition d'hésitation.} Sur les coquillages des autres lots, $s_i = 1 - p_{y_i}(x_i)$ et
+      $\hat q$ = la valeur de rang $\lceil (n+1)(1-\alpha) \rceil$. On garde $\{k : p_k(x) \ge 1 - \hat q\}$ :
+      un seul taxon, il répond ; plusieurs, il s'arrête au niveau au-dessus.
+      $\alpha = 0{,}10$ à la classe, $0{,}25$ ensuite.\par\smallskip
+      \textbf{La comparaison.} Chaque lot mis de côté à tour de rôle ; score par coquillage (balanced accuracy),
+      intervalle à 95 \% par tirage des coquillages ; on ne change de modèle que si l'écart apparié exclut 0.
+  \end{columns}
+\end{frame}

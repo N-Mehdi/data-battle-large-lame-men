@@ -1,0 +1,23 @@
+% VERSION COURTE de 27-impacts-arbre : le temps de calcul dit par image, avec le matériel (956 s sur 15 cœurs pour 981 images).
+% Impacts : arbre de conséquences
+% (reprise de la version « article », pitch/main.tex)
+\begin{frame}
+  \titre{Impacts : arbre de conséquences}
+  \centering
+  \vspace{3mm}
+  \begin{tikzpicture}
+    \node[appris, text width=34mm, minimum height=10mm] (r) {\textbf{Identifier une nacre\\par l'image}};
+    \node[bloc, sanscesure, align=left, text width=40mm, minimum height=24mm, anchor=north] (d) at ([xshift=-47mm, yshift=-9mm]r.south)
+      {\textbf{Effets directs}\\[3pt]$\approx$ 1 s par image (15 cœurs de processeur)\\[2pt]0,04 kWh pour les 981 images\\[2pt]Aucune carte graphique};
+    \node[bloc, sanscesure, align=left, text width=40mm, minimum height=24mm, anchor=north] (i) at ([yshift=-9mm]r.south)
+      {\textbf{Effets indirects}\\[3pt]Aucun prélèvement : l'objet reste intact\\[2pt]Une aide : l'expert décide};
+    \node[bloc, sanscesure, align=left, text width=40mm, minimum height=24mm, anchor=north] (e) at ([xshift=47mm, yshift=-9mm]r.south)
+      {\textbf{Effets rebonds}\\[3pt]Plus d'analyses, donc plus d'images\\[2pt]Confiance excessive dans l'outil};
+    \draw[fleche] (r.south) -- ++(0,-4.5mm) -| (d.north);
+    \draw[fleche] (r.south) -- (i.north);
+    \draw[fleche] (r.south) -- ++(0,-4.5mm) -| (e.north);
+  \end{tikzpicture}\par
+  \vspace{4pt}
+  {\centering\begin{minipage}{.8\textwidth}\figleg{Arbre de conséquences.}{Énergie : ordre de grandeur (150 W supposés).}\end{minipage}\par}
+  \retenir{Parade à la confiance excessive : la réponse s'arrête quand elle n'est pas sûre.}
+\end{frame}

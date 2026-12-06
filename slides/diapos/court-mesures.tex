@@ -1,0 +1,15 @@
+% VERSION COURTE de 09-mesures : les quatre descriptions, et pour chacune ce que le modèle en fait vraiment.
+% Sources : reports/PIPELINE.md (texture DINOv2-B, trois grossissements) ; R843, R845 (noir et blanc : 0,93 et 0,85, mêmes scores) ;
+% DECISIONS ven 18h30 (Fourier : second avis de contrôle, ni vote ni réglage) ; DECISIONS ven 18h (fusion micro + macro par règle :
+% l'indice d'iridescence écarte des ordres de l'ensemble conforme, seuil 4,3).
+\providecommand{\vignu}[4]{\begin{minipage}[t]{.36\textwidth}\centering
+    \includegraphics[width=.78\linewidth]{figures/#1.jpg}\par\vspace{1pt}
+    {\small\textbf{#2}\par}{\scriptsize\color{#3}#4\par}\end{minipage}}
+\begin{frame}
+  \titre{Quatre façons de décrire une image : deux servent à la réponse}
+  \centering
+  \vignu{m_texture}{Texture}{accent}{\textbf{Utilisée} : c'est ce que lit le réseau,\\aux trois grossissements.}\hspace{8mm}%
+  \vignu{m_couleur}{Couleur}{gris}{Pas nécessaire : en noir et blanc,\\mêmes scores.}\par\medskip
+  \vignu{m_motifs}{Taille des motifs}{gris}{Contrôle sans réseau (Fourier),\\hors de la réponse.}\hspace{8mm}%
+  \vignu{m_iridescence}{Iridescence}{accent}{\textbf{Utilisée} : photos sous la lumière,\\elle peut écarter l'ormeau.}\par
+\end{frame}

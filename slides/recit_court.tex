@@ -1,14 +1,11 @@
-% VERSION COURTE du pitch Nacre (10 min), brouillon à retravailler ensemble. Les anciennes annexes sont remises dans le corps (6 déc.), puis allégées : 29 diapos, plus le titre et le merci.
+% VERSION COURTE du pitch Nacre (10 min), brouillon à retravailler ensemble : 24 diapos, plus le titre et le merci.
 % Construite sur le diaporama de Mehdi (28 coquillages) ; recit_combine.tex reste la version longue, inchangée.
-% Les diapos « court-* » sont nouvelles ; les autres sont celles de la version longue. Plus d'annexes.
+% Les diapos « court-* » sont nouvelles ou adaptées (court-nettoyer, court-mesures, court-reglog, court-erreurs, court-iridescence
+% reprennent 08, 09, 14, 15, 21 de la version longue) ; les autres sont celles de la version longue. Pas d'annexes.
+% Chiffres : ceux des 28 coquillages étiquetés (R993, R995), chaque lot mis de côté à tour de rôle.
 %
-% Fil : une question, l'enjeu, nous ; ce que montrent les images ; notre approche ; les erreurs et le rebondissement ;
-% le concept clé (s'arrêter) ; le chiffre clé ; la démo, le coût, l'IA ; la phrase à retenir.
-% On ne dévoile pas le chiffre avant sa diapo (le titre de 22-arret est remplacé ici).
-%
-% Orateurs (à répartir) : orateur 1 jusqu'à 06-piege-lot ; orateur 2 de 12-architecture à 21-iridescence-indice ;
-% orateur 3 de 22-arret à la conclusion.
-% Pour gagner une minute : fondre court-nous dans court-enjeu, ou couper 13-pourquoi-vision.
+% Orateurs (à répartir) : orateur 1 jusqu'à court-mesures ; orateur 2 de 12-architecture à court-iridescence ;
+% orateur 3 de court-chiffre à la conclusion.
 \documentclass[aspectratio=169, 10pt]{beamer}
 \usepackage{recit}
 
@@ -26,22 +23,19 @@
 
 \acte{L'enjeu}
 \avecretenir\diapo{01-probleme}\sansretenir
-\diapo{court-enjeu}
-\diapo{court-nous}
 \diapo{04-regles-avant}
 
 \acte{Ce que montrent les images}
 \diapo[28 coquillages, rangés en 13 lots]{05-donnees-27}
-\avecretenir\diapo{06-piege-lot}\sansretenir
 \diapo{07-lumiere}
-\diapo{08-nettoyer}
-\diapo{09-mesures}
+\diapo{court-nettoyer}
+\diapo{court-mesures}
 
 \acte{Notre approche}
 \diapo{12-architecture}
 \diapo{13-pourquoi-vision}
-\diapo{14-pourquoi-reglog}
-\diapo[Sur des coquillages jamais vus : peu d'erreurs, de moins en moins vérifiables]{15-f1-erreurs}
+\diapo{court-reglog}
+\diapo[Sur des coquillages jamais vus : peu d'erreurs, de moins en moins vérifiables]{court-erreurs}
 
 \acte{Chercher mieux}
 \diapo{16-mur}
@@ -49,21 +43,18 @@
 \diapo{18-critere-aveugle}
 
 \acte{Quand il se trompe}
-\diapo{19-gris}
-\diapo{20-flou}
-\avecretenir\diapo{21-iridescence-indice}\sansretenir
+\avecretenir\diapo{court-iridescence}\sansretenir
 
-\acte{Le concept clé}
-\diapo[Quand il hésite, le modèle s'arrête au niveau au-dessus]{22-arret}
+\acte{Le résultat}
 \diapo{court-chiffre}
 \diapo{23-vote-tuiles}
 
 \acte{En pratique}
-\diapo[Démo : une fiche par coquillage]{25-interface}
+\diapo{court-demo}
 \diapo{court-cout}
 
 \acte{Impacts}
-\diapo[Effet direct faible ; le vrai risque est une confiance excessive]{27-impacts-arbre}
+\diapo[Effet direct faible ; le vrai risque est une confiance excessive]{court-impacts}
 \diapo{28-impacts-alternatives}
 
 \acte{Notre méthode : l'IA agentique}
@@ -71,6 +62,9 @@
 
 \acte{La suite}
 \diapo{court-suite}
+
+\acte{Nos réponses}
+\diapo{court-questions}
 
 \acte{}
 \diapo{court-conclusion}

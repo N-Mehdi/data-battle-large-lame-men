@@ -1,0 +1,28 @@
+% VERSION COURTE de 08-nettoyer : incrustations masquées ; lot plus sombre et plus flou testé, chiffres sur la diapo.
+% Sources : R54, R56 (images d'origine : classe 0,93, ordre 0,85) ; robustesse R786-R801 (DECISIONS ven 23h21) :
+% assombries x 0,7 -> classe 0,90 (R787), ordre 0,85 (R789), mêmes erreurs ; floutées 1,5 px -> 0,93 (R799), 0,80 (R801) ;
+% surexposées x 1,3 -> ordre 0,49 (R793). Modèle « durci » (copies modifiées) : 0,79 sur images surexposées (R813), non retenu
+% car aucune image du jury n'est plus claire que les images étiquetées (DECISIONS sam 11h01).
+\begin{frame}
+  \titre{L'image contient la date et l'échelle : nous les masquons}
+  \centering
+  \begin{tikzpicture}
+    \node[inner sep=0pt, anchor=south west] (img) at (0,0) {\includegraphics[width=66mm]{figures/archi_image.jpg}};
+    \foreach \a/\b/\c/\d in {0/41.14/21.01/49.47, 0/0/22.55/7.81, 46.2/0/66/13.2}{
+      \fill[nuit, opacity=0.8] (\a mm, \b mm) rectangle (\c mm, \d mm);}
+    \node[font=\scriptsize\bfseries, text=white] at (10.5mm, 45.3mm) {date};
+    \node[font=\scriptsize\bfseries, text=white] at (11.3mm, 3.9mm) {réglages};
+    \node[font=\scriptsize\bfseries, text=white] at (56.1mm, 6.6mm) {échelle};
+    \node[bloc, sanscesure, anchor=north west, text width=24mm, font=\scriptsize] (c1) at (74mm, 47mm) {Date, réglages et échelle \textbf{trahissent le lot}};
+    \node[appris, sanscesure, right=6mm of c1, text width=24mm, font=\scriptsize] (a1) {\textbf{masqués} avant tout calcul};
+    \draw[fleche] (c1) -- (a1);
+    \node[bloc, sanscesure, anchor=north west, text width=24mm, font=\scriptsize] (c2) at (74mm, 22mm) {Un lot \textbf{plus sombre et plus flou}};
+    \node[appris, sanscesure, right=6mm of c2, text width=24mm, font=\scriptsize] (a2) {\textbf{testé} : mêmes réponses};
+    \draw[fleche] (c2) -- (a2);
+  \end{tikzpicture}\par
+  \figleg{Une image au microscope, zones masquées.}{}
+  \vspace{1mm}
+  {\scriptsize\color{gris}Test : nous assombrissons ou floutons les images testées, sans réentraîner.
+  Assombries ($\times$ 0,7) : classe 0,90, ordre 0,85, mêmes erreurs. Floutées (1,5 px) : classe 0,93, ordre 0,80.
+  Images d'origine : 0,93 et 0,85.\par}
+\end{frame}

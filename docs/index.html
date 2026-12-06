@@ -172,11 +172,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   <p class="mute" style="margin-top:10px;max-width:70ch">Chaque chiffre est mesuré sur des coquillages que le modèle n'a jamais vus, un lot entier mis de côté à chaque fois.</p>
   <div class="nums">
     <div><b>0,93</b><span class="small">score pour trouver la classe d'un coquillage jamais vu</span></div>
-    <div><b>14 / 15</b><span class="small">réponses justes à l'ordre quand le modèle tranche&nbsp;; les autres fois, il s'arrête</span></div>
-    <div><b>16 min</b><span class="small">de processeur pour décrire les 981 images, sans carte graphique</span></div>
+    <div><b>0,81</b><span class="small">score pour trouver l'ordre&nbsp;; quand il hésite, il s'arrête au niveau au-dessus</span></div>
+    <div><b>≈ 1 s</b><span class="small">par image, sur un processeur de 15 cœurs partagés, sans carte graphique</span></div>
     <div><b>≈ 0,4 Wh</b><span class="small">par coquillage en production, soit une ampoule LED allumée 2 minutes</span></div>
   </div>
-  <p class="cap" style="margin-top:14px">Étude sur 28 coquillages étiquetés (14 / 15&nbsp;: calculé sur les 27 premiers). Énergie&nbsp;: 150 W supposés × 16 min pour 981 images, puis 9 images par coquillage.</p>
+  <p class="cap" style="margin-top:14px">Balanced accuracy sur les 28 coquillages étiquetés (hasard&nbsp;: 0,50 à la classe, 0,33 à l'ordre). Calcul&nbsp;: 956 s pour les 981 images&nbsp;; énergie&nbsp;: 150 W supposés × 956 s, puis 9 images par coquillage.</p>
 </div></section>
 
 <section class="band" style="background:#0a0e11"><div class="wrap">

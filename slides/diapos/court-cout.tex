@@ -1,5 +1,6 @@
 % VERSION COURTE. Coût de calcul et impact en production, avec le calcul indirect écrit sur la diapo.
-% Sources : 27-impacts-arbre (16 min de processeur pour 981 images, aucune carte graphique ; 150 W supposés, d'où ≈ 0,04 kWh) ;
+% Sources : HISTORIQUE (« Sobriété chiffrée » : 956 s sur 15 cœurs CPU partagés d'Onyxia pour 981 images, 15 696 tuiles) ;
+% 27-impacts-arbre (16 min de processeur pour 981 images, aucune carte graphique ; 150 W supposés, d'où ≈ 0,04 kWh) ;
 % 30-apres-fiche (9 images au microscope et 2 angles d'éclairage par coquillage).
 % Calcul : 0,04 kWh / 981 images ≈ 0,04 Wh par image ; 9 images ≈ 0,37 Wh ; 16 min / 981 ≈ 1 s par image, soit ≈ 10 s.
 % Comparaison : 0,37 Wh = une ampoule LED de 10 W allumée environ 2 minutes.
@@ -10,8 +11,8 @@
   \begin{columns}[T, onlytextwidth]
     \column{.31\textwidth}\centering
       \etiq{MESURÉ}\par\vspace{2mm}
-      \grandchiffre{16 min}{de processeur pour décrire\\les 981 images du challenge}\vspace{2mm}
-      {\small Aucune carte graphique.\par}
+      \grandchiffre{$\approx$ 1 s}{par image, sur un processeur\\de 15 cœurs partagés}\vspace{2mm}
+      {\small Aucune carte graphique :\\956 s pour les 981 images.\par}
     \column{.36\textwidth}\centering
       \etiq{CALCULÉ POUR UN COQUILLAGE}\par\vspace{2mm}
       \grandchiffre{$\approx$ 0,4 Wh}{9 images au microscope\\et 2 angles d'éclairage}\vspace{2mm}
@@ -24,6 +25,6 @@
       \end{tikzpicture}
   \end{columns}
   \vfill
-  {\scriptsize\color{gris}Calcul : 150 W supposés $\times$ 16 min $\approx$ 0,04 kWh pour 981 images, soit $\approx$ 0,04 Wh par image ; $\times$ 9 images.\par}
+  {\scriptsize\color{gris}Calcul : 150 W supposés $\times$ 956 s $\approx$ 0,04 kWh pour 981 images, soit $\approx$ 0,04 Wh par image ; $\times$ 9 images.\par}
   \vspace{1.5mm}
 \end{frame}
