@@ -6,11 +6,12 @@ Il s'arrête dès qu'il n'est plus assez sûr, et dit pourquoi.
 
 ## Démo en ligne, en un clic
 
-**[Ouvrir la démo](https://raw.githack.com/N-Mehdi/data-battle-large-lame-men/main/docs/index.html)** : rien à installer.
+**[Ouvrir la démo](https://claude.ai/artifact/68enLcHVfw1YsmnnfGtdM8)** : rien à installer.
 Choisissez un coquillage du jury : la page montre ce que regarde le modèle au microscope, le test de la lumière (iridescence),
 et la réponse qui descend rang par rang jusqu'à ce que le modèle doute. Les réponses sont celles calculées par le modèle sur les
 vraies images ; la page les rejoue. Pour identifier vos propres images, lancer l'interface complète (plus bas).
-Source de la page : [`docs/`](docs/).
+Source de la page : [`docs/`](docs/) ; la même page est servie par GitHub Pages à l'adresse
+https://n-mehdi.github.io/data-battle-large-lame-men/ une fois Pages activé (Settings, Pages, branche `main`, dossier `/docs`).
 
 ## Contenu
 
