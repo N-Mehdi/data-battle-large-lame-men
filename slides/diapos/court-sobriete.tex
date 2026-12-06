@@ -1,0 +1,20 @@
+% VERSION COURTE : remplace court-impacts (arbre de conséquences), demande de l'équipe (6 déc.) : les deux gros chiffres de court-cout.
+% Sources : HISTORIQUE (« Sobriété chiffrée » : 956 s sur 15 cœurs CPU partagés d'Onyxia pour 981 images) ;
+% 150 W supposés, d'où ≈ 0,04 kWh pour 981 images, ≈ 0,04 Wh par image ; 9 images au microscope par coquillage ≈ 0,4 Wh.
+\begin{frame}
+  \titre{Il tourne vite, sur n'importe quel ordinateur}
+  \vspace{6mm}
+  \begin{columns}[T, onlytextwidth]
+    \column{.5\textwidth}\centering
+      \etiq{MESURÉ}\par\vspace{2mm}
+      \grandchiffre{$\approx$ 1 s}{par image, sur un processeur ordinaire\\aucune carte graphique}
+    \column{.5\textwidth}\centering
+      \etiq{CALCULÉ POUR UN COQUILLAGE}\par\vspace{2mm}
+      \grandchiffre{$\approx$ 0,4 Wh}{9 images au microscope et 2 angles d'éclairage\\une ampoule LED allumée 2 minutes}
+  \end{columns}
+  \vspace{5mm}
+  {\centering\small Sur nos 28 coquillages, l'impact est minime ; il deviendra vraiment mesurable à grande échelle,\\par exemple sur toute une collection de musée.\par}
+  \vfill
+  {\scriptsize\color{gris}Calcul : 956 s sur 15 cœurs partagés pour 981 images ; 150 W supposés, soit $\approx$ 0,04 Wh par image, $\times$ 9 images.\par}
+  \retenir{Dès aujourd'hui, il tourne en quelques secondes sur n'importe quelle machine.}
+\end{frame}
