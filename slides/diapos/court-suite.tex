@@ -1,0 +1,35 @@
+% VERSION COURTE. Fusion de 29-limites (courbe d'apprentissage) et 30-apres-fiche (trois étapes, neuf images).
+% Sources : celles de 29-limites et de 30-apres-fiche (reports/explo/images_necessaires.csv, DECISIONS sam 04h01).
+\begin{frame}
+  \titre{La suite : plus de lots, et neuf images par coquillage suffisent}
+  \begin{columns}[T, onlytextwidth]
+    \column{.42\textwidth}
+      \etiq{CE QUI LIMITE}\par\vspace{1mm}
+      \includegraphics[width=.85\linewidth]{figures/apprentissage.pdf}
+      \figleg{Courbe d'apprentissage.}{Score par lot selon la part des lots utilisée.}
+      \begin{points}
+        \item La courbe monte encore : il faut de nouveaux lots, pas un plus gros modèle.
+        \item Taxons d'un seul lot : non vérifiables.
+      \end{points}
+    \column{.54\textwidth}
+      \etiq{APRÈS LE CHALLENGE}\par\vspace{2mm}
+      \centering
+      \begin{tikzpicture}
+        \node[bloc, sanscesure, text width=18mm, minimum height=13mm] (a) {\textbf{Photographier}\\{\color{gris}\footnotesize 9 images, 2 éclairages}};
+        \node[bloc, sanscesure, text width=18mm, minimum height=13mm, right=3mm of a] (b) {\textbf{Lire la fiche}\\{\color{gris}\footnotesize niveau par niveau}};
+        \node[appris, sanscesure, text width=18mm, minimum height=13mm, right=3mm of b] (c) {\textbf{L'expert valide}\\{\color{gris}\footnotesize la référence grandit}};
+        \draw[fleche] (a) -- (b);
+        \draw[fleche] (b) -- (c);
+        \draw[fleche, dashed] (c.south) -- ++(0,-3mm) -| (a.south);
+      \end{tikzpicture}\par
+      \vspace{4mm}
+      {\footnotesize Pourquoi neuf ? Part des coquillages dont la réponse\\ne change plus, selon le nombre d'images :\par}
+      \vspace{1mm}
+      \begin{tikzpicture}[x=1mm, y=1mm]
+        \foreach \n/\p/\x/\c in {1/22/0/clair, 2/48/15/clair, 3/52/30/clair, 5/63/45/clair, 9/78/60/accent}{
+          \fill[\c] (\x, 0) rectangle ++(11, {\p*0.2});
+          \node[font=\footnotesize\bfseries, anchor=south] at (\x+5.5, {\p*0.2}) {\p{} \%};
+          \node[font=\footnotesize, anchor=north] at (\x+5.5, -0.5) {\n{} image\ifnum\n>1 s\fi};}
+      \end{tikzpicture}\par
+  \end{columns}
+\end{frame}
