@@ -25,7 +25,26 @@ vérifier qu'il est bien dans `dataset_etudiants` et qu'il n'est pas dans `datas
 
 ## Installation
 
-Avec [uv](https://docs.astral.sh/uv/), qui installe Python 3.13 et les dépendances aux versions verrouillées dans `uv.lock` :
+**1. Installer uv**, le gestionnaire de paquets et d'environnements Python utilisé par ce dépôt. À faire une seule fois
+par machine ; passer cette étape si la commande `uv --version` répond déjà.
+
+Sous Linux ou macOS :
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Sous Windows (PowerShell) :
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Ouvrir ensuite un nouveau terminal pour que la commande `uv` soit reconnue. Autres méthodes d'installation :
+[documentation d'uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+**2. Installer le projet.** Depuis la racine du dépôt, cette commande crée l'environnement `.venv`, y installe
+Python 3.13 et les dépendances aux versions verrouillées dans `uv.lock` (PyTorch en version processeur) :
 
 ```bash
 uv sync
@@ -39,15 +58,18 @@ première utilisation.
 **Conseil :** dans l'interface, mettez en premier le coquillage 20_6. C'est le plus renseigné (images micro et macro),
 donc celui qui donne les résultats les plus détaillés. Vous pouvez ensuite mettre les autres coquillages.
 
+Cette commande lance l'interface Streamlit et affiche l'adresse à ouvrir dans le navigateur (par défaut
+`http://localhost:8501`) :
+
 ```bash
 uv run streamlit run app/app.py
 ```
 
 1. Indiquer un dossier d'images ; `data/dataset_jury` est proposé par défaut. On peut aussi déposer un dossier dans la
-   page : les fichiers sont alors copiés, ce qui est lent au-delà de quelques centaines de Mo (le jeu du jury pèse 7 Go). Format attendu : `micro/<coquillage>/*.tif`, éventuellement
-   `macro/<coquillage>/*.tif`, et un tableau `.csv` avec une ligne par image (colonnes `lot`, `individu`, `dossier`,
-   `sous_dossier`, `nom_image`, `grossissement`, et pour la macro `angle_illumination`, `vitesse_obturation_(s)`, `ouverture`).
-   Sans tableau, chaque sous-dossier est lu comme un coquillage.
+   page : les fichiers sont alors copiés, ce qui est lent au-delà de quelques centaines de Mo (le jeu du jury pèse 7 Go).
+   Format attendu : `micro/<coquillage>/*.tif`, éventuellement `macro/<coquillage>/*.tif`, et un tableau `.csv` avec une
+   ligne par image (colonnes `lot`, `individu`, `dossier`, `sous_dossier`, `nom_image`, `grossissement`, et pour la macro
+   `angle_illumination`, `vitesse_obturation_(s)`, `ouverture`). Sans tableau, chaque sous-dossier est lu comme un coquillage.
 2. Cocher les coquillages à identifier, puis « Identifier ».
 3. Lire la réponse : le chemin rendu, l'arborescence complète avec la probabilité de chaque taxon, et le détail rang par rang.
 
@@ -56,33 +78,48 @@ dans `../app_travail/` : changer de réglage ensuite est immédiat.
 
 ## Utiliser le modèle : en ligne de commande
 
+Cette commande identifie tous les coquillages de `data/dataset_jury` avec le modèle livré, sans rien réentraîner. Elle
+lit les images micro, puis les images macro des coquillages qui en ont : elle calcule leur indice d'iridescence et
+applique la règle macro à l'ordre. Elle écrit les réponses dans `sorties/` et garde les descriptions d'images dans
+`cache/a_identifier` :
+
 ```bash
 uv run python -m nacre.taxo.pipeline predire --modele modeles/nacre_micro_28.joblib \
     --racine data/dataset_jury --cache cache/a_identifier --monde-clos --sortie sorties/predictions.csv
 ```
 
-La commande lit les images micro, puis les images macro des coquillages qui en ont : elle calcule leur indice
-d'iridescence et applique la règle macro à l'ordre. La dernière ligne affichée avant le tableau dit quels coquillages
-ont été lus en macro, et la colonne `effet_macro` ce que la macro a changé (« confirme », « précise », « contredit »,
-ou « pas d'image macro »). Compter environ une seconde et demie par image macro, la première fois.
+La dernière ligne affichée avant le tableau dit quels coquillages ont été lus en macro, et la colonne `effet_macro` ce
+que la macro a changé (« confirme », « précise », « contredit », ou « pas d'image macro »). Compter environ une seconde
+et demie par image macro, la première fois.
 
+- `--monde-clos` : le jeu ne contient aucun taxon nouveau ; quand un seul taxon connu reste possible, il est déduit par élimination.
 - `--sans-macro` : réponse à partir des images micro seules.
 - `--macro <tableau.csv>` : utiliser des indices d'iridescence déjà calculés (colonnes `id_ind`, `iridescence`) au lieu de
   lire les images.
 
 ## Réentraîner
 
-Il faut le jeu `dataset_etudiants` fourni par les organisateurs, déposé dans `data/`.
+Il faut le jeu `dataset_etudiants` fourni par les organisateurs, déposé dans `data/`. Trois commandes, dans l'ordre.
+
+**1. Préparer le jeu à 28 coquillages.** Crée `data/etudiants_28` : des liens vers les images et un tableau complété par
+les 15 images micro du coquillage 20_3. Vérifier d'abord que 20_3 est dans `dataset_etudiants` et pas dans
+`dataset_jury` (voir [data/README.md](data/README.md)). Le dossier d'origine n'est pas modifié.
 
 ```bash
-# 1. Jeu à 28 coquillages : ajoute au tableau les 15 images micro du coquillage 20_3
-#    (vérifier d'abord qu'il est dans dataset_etudiants et pas dans dataset_jury : voir data/README.md).
 uv run python scripts/preparer_donnees.py data/dataset_etudiants data/etudiants_28
+```
 
-# 2. Description des images micro (environ 1 h 50 sur 12 cœurs sans carte graphique ; fait une seule fois).
+**2. Décrire les images micro.** Passe chaque image dans le réseau DINOv2 et garde le résultat dans `cache/`. Environ
+1 h 50 sur 12 cœurs sans carte graphique ; à faire une seule fois.
+
+```bash
 uv run python -m nacre.micro.cache_dinov2 --racine data/etudiants_28 --cache cache
+```
 
-# 3. Entraînement et calibrage des seuils (moins d'une minute).
+**3. Entraîner et calibrer.** Apprend un classifieur par rang, calibre les seuils de décision lot par lot, fixe la
+règle macro, et écrit le modèle et sa fiche dans `modeles/`. Moins d'une minute.
+
+```bash
 uv run python -m nacre.taxo.pipeline entrainer --train data/etudiants_28 --cache-train cache \
     --macro reports/macro_couleur_angle.csv --sortie modeles/nacre_micro_28.joblib
 ```
@@ -91,8 +128,16 @@ Relancé sur les mêmes données, l'entraînement redonne le même modèle (mêm
 
 ## Évaluer
 
+Cette commande note la recette rang par rang, en mettant chaque lot de côté à son tour. Elle a besoin du jeu préparé et
+des descriptions calculées aux étapes 1 et 2 ci-dessus :
+
 ```bash
 uv run python scripts/evaluer.py --racine data/etudiants_28 --cache cache
+```
+
+Cette commande lance les tests automatiques du code (ils ne demandent ni données ni modèle) :
+
+```bash
 uv run pytest -q
 ```
 
