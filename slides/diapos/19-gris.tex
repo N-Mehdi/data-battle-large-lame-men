@@ -1,0 +1,20 @@
+% Test de la couleur : tuiles passées en niveaux de gris avant le réseau, mêmes scores.
+% Sources : R842-R845 (gris : classe 0,93, ordre 0,85, par lot) contre la référence en couleur (classe 0,93, ordre 0,85).
+\begin{frame}
+  \titre{En noir et blanc, mêmes scores : le modèle lit la texture, pas la couleur}
+  \begin{columns}[c, onlytextwidth]
+    \column{.56\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figures/gris.jpg}\par\smallskip
+      {\scriptsize\color{gris}\makebox[.5\linewidth]{en couleur}\makebox[.5\linewidth]{en noir et blanc}}
+    \column{.40\textwidth}
+      \centering
+      \begin{tabular}{@{}lcc@{}}
+        & \etiq{couleur} & \etiq{noir et blanc} \\[2pt]
+        \small classe & \small 0,93 & \small\textbf{0,93} \\
+        \small ordre  & \small 0,85 & \small\textbf{0,85} \\
+      \end{tabular}\par\medskip
+      {\scriptsize\color{gris}Score sur des lots entiers jamais vus.}
+  \end{columns}
+  \retenir{La couleur dépend de l'éclairage du jour ; la texture, elle, appartient au coquillage. C'est elle que lit le modèle.}
+\end{frame}

@@ -1,0 +1,27 @@
+% Le mur : quels que soient les réglages, les mêmes trois coquillages sont mal classés à l'ordre.
+% Mesure (scripts/figures_pitch.py, fonction mur ; 19 coquillages notés à l'ordre, 210 essais par lot, consignés jusqu'à R1001) :
+% trois coquillages mal lus dans 98 %, 97 % et 89 % des essais ; les seize autres : 3 % en médiane, 48 % au plus.
+% Réglages qui varient d'un essai à l'autre : réseau de vision, couche lue, grossissement, taille et nombre des carrés, classifieur.
+% Les essais ne sont pas indépendants (mêmes images, descriptions voisines) : c'est une lecture d'ensemble, pas un test.
+\begin{frame}
+  \titre{Quels que soient les réglages, les trois mêmes coquillages résistent}
+  \centering
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \foreach \t/\x in {{réseau de vision}/0, {grossissement}/32, {taille des carrés}/64, {classifieur}/96}{
+      \node[bloc, sanscesure, text width=22mm, inner sep=3pt, font=\scriptsize] at (\x, 0) {\t};}
+    \foreach \x in {16, 48, 80}{\node[font=\small\bfseries, text=gris] at (\x, 0) {$\times$};}
+    \node[font=\scriptsize, text=gris, align=center] at (48, -7)
+      {chaque combinaison = un essai, testé sur des lots jamais vus ; puis, pour chaque coquillage, la part des essais qui se trompent};
+  \end{tikzpicture}\par
+  \vspace{4mm}
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \foreach \nom/\p/\c/\y in {{Un Pteriida}/98/alerte/0, {Un Trochida}/97/alerte/-7, {Un autre Pteriida}/89/alerte/-14, {Les 16 autres (en général)}/3/clair/-23}{
+      \node[anchor=east, font=\footnotesize] at (-2, \y) {\nom};
+      \fill[\c] (0, \y-2.4) rectangle ({\p*0.8}, \y+2.4);
+      \node[anchor=west, font=\footnotesize\bfseries] at ({\p*0.8+1.5}, \y) {\p{} \%};}
+    \draw[clair, line width=0.4pt] (0, 3) -- (0, -26);
+    \draw[gris, dashed, line width=0.4pt] (-40, -18.5) -- (90, -18.5);
+    \node[anchor=south west, font=\scriptsize, text=gris] at (0, 3.5) {part des essais où le coquillage est mal classé};
+  \end{tikzpicture}\par
+  \retenir{Changer de réglages ne corrige pas ces erreurs : il manque des exemples, pas un meilleur modèle.}
+\end{frame}

@@ -1,0 +1,26 @@
+% Un score parfait qui n'en est pas un : on compare le modèle d'origine à une variante (chaque carré décrit aussi tourné et retourné).
+% Sources : R941 (classe par lot 1,00) contre R54 (0,93) ; R943 (ordre inchangé : 0,85) ;
+% memory/DECISIONS.md : 0,467 devient 0,505 et 0,458 devient 0,558 ; confiance moyenne 0,800 puis 0,804.
+\begin{frame}
+  \titre{Un score parfait de 1,00\ldots{} qui n'était pas un vrai progrès}
+  \centering
+  {\small On compare \textbf{le modèle d'origine} à \textbf{une variante} qui voit aussi chaque image tournée et retournée.\par}
+  \vspace{4mm}
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \foreach \x/\titre/\av/\ap/\c/\note in {
+        0/{Score à la classe}/{0,93}/{1,00}/accent/{2 erreurs corrigées},
+        46/{Confiance des 2 corrigés}/{0,47}/{0,51}/alerte/{l'autre : 0,46 $\rightarrow$ 0,56 ; seuil : 0,5},
+        92/{Confiance moyenne}/{0,80}/{0,80}/gris/{inchangée}}{
+      \node[bloc, minimum width=42mm, minimum height=27mm] at (\x, 0) {};
+      \node[font=\footnotesize\bfseries] at (\x, 9) {\titre};
+      \node[font=\scriptsize, text=gris] at (\x-11, 3.5) {origine};
+      \node[font=\scriptsize, text=gris] at (\x+11, 3.5) {variante};
+      \node[font=\Large\bfseries] at (\x-11, -3) {\av};
+      \node[font=\small, text=gris] at (\x, -3) {$\rightarrow$};
+      \node[font=\Large\bfseries, text=\c] at (\x+11, -3) {\ap};
+      \node[font=\scriptsize, text=gris] at (\x, -10) {\note};}
+  \end{tikzpicture}\par
+  \vspace{3mm}
+  {\small Le score saute parce que deux coquillages passent la ligne de justesse ; le modèle, lui, n'est pas plus sûr.\par}
+  \retenir{Nous gardons le modèle d'origine : un score qui saute sans que le modèle progresse n'est pas un gain.}
+\end{frame}

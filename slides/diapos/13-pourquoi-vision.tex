@@ -1,0 +1,28 @@
+% Pourquoi ce réseau de vision : trois réseaux très différents par la taille, même découpage, même classifieur.
+% Scores (par lot) : DINOv2-S R412, R414 (0,89 ; 0,79) ; DINOv2-B R54, R56 (0,93 ; 0,85) ; BioCLIP 2 R485, R487 (0,93 ; 0,85).
+% Paramètres : chiffres publiés des architectures (ViT-S/14 21 M, ViT-B/14 86 M, ViT-L/14 304 M).
+% Temps : mesuré pour DINOv2-B (16 min pour décrire toutes les images) ; DINOv2-S et BioCLIP 2 ESTIMÉS au prorata du calcul
+% par image de chaque architecture (environ 1/4 et 3,5 fois celui de DINOv2-B) ; affiché « estimé » sur la diapo.
+% À ne pas dire : « c'est le meilleur modèle ». Dire : plus petit, on perd ; plus gros, on ne gagne rien.
+\begin{frame}
+  \titre{Pourquoi ce réseau : plus petit, on perd ; plus gros, on ne gagne rien}
+  \centering
+  \vspace{2mm}
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \node[anchor=west, font=\scriptsize\bfseries, text=gris] at (40, 7) {temps pour décrire toutes les images};
+    \node[font=\scriptsize\bfseries, text=gris] at (122, 7) {classe};
+    \node[font=\scriptsize\bfseries, text=gris] at (136, 7) {ordre};
+    \foreach \nom/\sous/\l/\t/\cl/\od/\c/\y in {
+        {DINOv2-S}/{petit, 21 M de paramètres}/3/{$\approx$ 4 min (estimé)}/{0,89}/{0,79}/clair/0,
+        {DINOv2-B (notre choix)}/{généraliste, 86 M}/11/{16 min (mesuré)}/{0,93}/{0,85}/accent/-12,
+        {BioCLIP 2}/{spécialisé biologie, 304 M}/39/{$\approx$ 55 min (estimé)}/{0,93}/{0,85}/clair/-24}{
+      \node[anchor=east, font=\small\bfseries] at (37, \y+1.6) {\nom};
+      \node[anchor=east, font=\scriptsize, text=gris] at (37, \y-2.4) {\sous};
+      \fill[\c] (40, \y-2.5) rectangle ({40+\l}, \y+2.5);
+      \node[anchor=west, font=\scriptsize] at ({41.5+\l}, \y) {\t};
+      \node[font=\small\bfseries] at (122, \y) {\cl};
+      \node[font=\small\bfseries] at (136, \y) {\od};}
+  \end{tikzpicture}\par
+  \vspace{4mm}
+  \retenir{Même score que BioCLIP 2 pour trois à quatre fois moins de calcul : nous gardons DINOv2-B.}
+\end{frame}

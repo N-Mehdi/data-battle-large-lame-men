@@ -1,0 +1,26 @@
+% Après le challenge : trois étapes, et pourquoi neuf images par coquillage.
+% Source des neuf images : reports/explo/images_necessaires.csv, DECISIONS sam 04h01 (500 tirages par coquillage et par taille,
+% rien de réappris) : à la classe, réponse retrouvée dans au moins 95 % des tirages pour 6/27 coquillages avec 1 image,
+% 13 avec 2, 14 avec 3, 17 avec 5, 21 avec 9. Neuf images = trois zones aux trois grossissements.
+\begin{frame}
+  \titre{Après le challenge : neuf images par coquillage suffisent}
+  \centering
+  \begin{tikzpicture}
+    \node[bloc, sanscesure, text width=34mm, minimum height=13mm] (a) {\textbf{Photographier}\\{\color{gris}9 images au microscope, 2 angles d'éclairage}};
+    \node[bloc, sanscesure, text width=34mm, minimum height=13mm, right=7mm of a] (b) {\textbf{Lire la fiche}\\{\color{gris}réponse niveau par niveau}};
+    \node[appris, sanscesure, text width=34mm, minimum height=13mm, right=7mm of b] (c) {\textbf{L'expert valide}\\{\color{gris}la référence grandit}};
+    \draw[fleche] (a) -- (b);
+    \draw[fleche] (b) -- (c);
+    \draw[fleche, dashed] (c.south) -- ++(0,-3mm) -| (a.south);
+  \end{tikzpicture}\par
+  \vspace{3mm}
+  {\small Pourquoi neuf ? Part des coquillages dont la réponse ne change plus, selon le nombre d'images :\par}
+  \vspace{1mm}
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \foreach \n/\p/\x/\c in {1/22/0/clair, 2/48/22/clair, 3/52/44/clair, 5/63/66/clair, 9/78/88/accent}{
+      \fill[\c] (\x, 0) rectangle ++(14, {\p*0.2});
+      \node[font=\footnotesize\bfseries, anchor=south] at (\x+7, {\p*0.2}) {\p{} \%};
+      \node[font=\footnotesize, anchor=north] at (\x+7, -0.5) {\n{} image\ifnum\n>1 s\fi};}
+  \end{tikzpicture}\par
+  \retenir{Au-delà de neuf images, le gain est faible : c'est le bon compromis entre temps de prise de vue et fiabilité.}
+\end{frame}

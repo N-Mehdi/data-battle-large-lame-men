@@ -1,0 +1,18 @@
+% Pourquoi une régression logistique.
+% Sources : R54, R56 (retenue) ; R153, R155 (SVM) ; R145, R147 (ACP) ; R149, R151 (LDA) ; R161, R163 (prototypes) ;
+% R157, R159 (5 plus proches voisins, par lot : 0,97 et 0,66) ; R158 (les mêmes, par coquillage : 0,89).
+\begin{frame}
+  \titre{Pourquoi une régression logistique : simple, et elle dit si elle est sûre}
+  \begin{columns}[c, onlytextwidth]
+    \column{.38\textwidth}
+      \includegraphics[width=\linewidth]{figures/classifieurs.pdf}
+      \figleg{Autres classifieurs essayés.}{En foncé, celui retenu.}
+    \column{.56\textwidth}
+      \begin{points}
+        \item \textbf{Un seul réglage}, laissé par défaut : le changer (0,01 ou 100) ne change rien.
+        \item \textbf{Une probabilité} pour chaque réponse : c'est ce qui permet de s'arrêter quand il hésite.
+        \item \textbf{Aucun autre ne fait mieux} à la fois à la classe et à l'ordre.
+      \end{points}
+  \end{columns}
+  \retenir{Le plus simple qui marche aussi bien que les autres, et qui sait dire quand il doute.}
+\end{frame}

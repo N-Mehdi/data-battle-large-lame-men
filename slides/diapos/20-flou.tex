@@ -1,0 +1,27 @@
+% Une erreur expliquée, sur un exemple : le Trochida du lot 20, lu « ormeau » (Lepetellida) par presque tous les essais.
+% Sources : règle écrite avant le test (à 0,7 ou plus l'hypothèse du flou est abandonnée ; résultat à netteté égale : 0,85) ;
+% R936 à R939 (test à netteté égale) ; reports/figures/nuit_voisins.png (voisins cherchés hors du lot).
+% À ne pas dire : « il est lu ormeau parce qu'il est flou ».
+\begin{frame}
+  \titre{Une erreur sur un exemple : un Trochida que le modèle prend pour un ormeau}
+  \begin{columns}[t, onlytextwidth]
+    \column{.315\textwidth}
+      \includegraphics[width=\linewidth]{figures/voisins_3_a.jpg}\par\vspace{1pt}
+      {\footnotesize\textbf{Le coquillage}, un Trochida\par}
+    \column{.315\textwidth}
+      \includegraphics[width=\linewidth]{figures/voisins_3_b.jpg}\par\vspace{1pt}
+      {\footnotesize Le Trochida le plus proche :\\\textbf{il ne lui ressemble pas}\par}
+    \column{.315\textwidth}
+      \includegraphics[width=\linewidth]{figures/voisins_3_c.jpg}\par\vspace{1pt}
+      {\footnotesize Ce qui lui ressemble le plus :\\\textbf{un ormeau}\par}
+  \end{columns}
+  \vspace{3mm}
+  \begin{columns}[t, onlytextwidth]
+    \column{.48\textwidth}
+      {\small\etiq{PREMIÈRE IDÉE}\\Ses images sont floues : le flou trompe le modèle.\\[2pt]
+      \etiq{TEST}\\Images rendues aussi nettes que les autres : \textbf{toujours « ormeau »}. Idée abandonnée.\par}
+    \column{.48\textwidth}
+      {\small\etiq{VRAIE RAISON}\\Il est le seul de son genre dans les données, et sa nacre ressemble vraiment à celle d'un ormeau.\par}
+  \end{columns}
+  \retenir{L'erreur ne vient pas du modèle mais des données : il lui manque des exemples proches.}
+\end{frame}

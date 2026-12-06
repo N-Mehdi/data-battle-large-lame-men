@@ -1,0 +1,26 @@
+% Le modèle livré : réentraîné avec un 28e coquillage (20_3, dont les images micro et l'étiquette sont arrivées à part).
+% Sources : R54 à R57 (27 coquillages, par lot) ; R992 à R995 et modeles/nacre_micro_28.json (28 coquillages, par lot) :
+% classe 0,93 (26 justes sur 28), ordre 0,81 (16 sur 20), famille 0,86 (11 sur 13), genre 1,00 (13 sur 13).
+% Aucune lecture ne change sur les 27 coquillages communs ; le 28e, testé quand son lot est mis de côté, est lu Lepetellida.
+\begin{frame}
+  \titre{Le modèle livré apprend sur un 28\textsuperscript{e} coquillage : aucune réponse ne change}
+  \begin{columns}[c, onlytextwidth]
+    \column{.50\textwidth}
+      \centering
+      \begin{tabular}{@{}lcc@{}}
+        & \etiq{étude : 27} & \etiq{livré : 28} \\[3pt]
+        \small classe  & \small 0,93 & \small\textbf{0,93} \\
+        \small ordre   & \small 0,85 & \small\textbf{0,81} \\
+        \small famille & \small 0,86 & \small\textbf{0,86} \\
+        \small genre   & \small 1,00 & \small\textbf{1,00} \\
+      \end{tabular}\par\medskip
+      {\scriptsize\color{gris}Score sur des lots entiers jamais vus.\par}
+    \column{.46\textwidth}
+      \begin{itemize}\small\setlength{\itemsep}{5pt}
+        \item Un Trochida du lot 20, reçu avec son étiquette : il rejoint l'entraînement.
+        \item Les 27 autres coquillages gardent exactement la même réponse.
+        \item À l'ordre : 16 justes sur 20, contre 16 sur 19. Le nouveau, testé à son tour, est pris pour un ormeau.
+      \end{itemize}
+  \end{columns}
+  \retenir{Le score à l'ordre baisse parce que le test compte un coquillage difficile de plus, pas parce que le modèle lit moins bien.}
+\end{frame}

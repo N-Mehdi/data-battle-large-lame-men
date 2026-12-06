@@ -1,0 +1,25 @@
+% Le problème : deux nacres au microscope, cinq niveaux à retrouver
+% (reprise de la version « article », pitch/main.tex)
+\begin{frame}
+  \titre{De quel animal vient cette nacre ?}
+  \begin{columns}[T, onlytextwidth]
+    \column{.60\textwidth}
+      {\scriptsize\color{gris}\makebox[.333\linewidth]{$\times 200$}\makebox[.333\linewidth]{$\times 500$}\makebox[.333\linewidth]{$\times 1500$}\par}
+      \vspace{1pt}
+      \includegraphics[width=\linewidth]{figures/micro_ormeau.jpg}\par\vspace{1.5pt}
+      \vspace{4pt}
+      \includegraphics[width=\linewidth]{figures/micro_huitre.jpg}\par\vspace{1.5pt}
+      \figleg{Nacre au microscope, à trois grossissements.}{\\ Haut : \textit{Haliotis}. \ \  Bas : \textit{Pinctada}.}
+    \column{.35\textwidth}
+      \vspace{4mm}
+      \begin{tikzpicture}
+        \foreach \niv/\ex [count=\i] in {Classe/Gastéropode, Ordre/Lepetellida, Famille/Haliotidae, Genre/\textit{Haliotis}, Espèce/\textit{Haliotis tuberculata}}{
+          \node[bloc, anchor=north west, align=left, text width=44mm, inner sep=2.2pt, font=\footnotesize]
+            (n\i) at (0, -\i*5.9mm) {{\bfseries\niv}\hfill\ex};
+        }
+        \foreach \i/\j in {1/2, 2/3, 3/4, 4/5}{\draw[fleche, shorten >=0.3pt] (n\i.south) -- (n\j.north);}
+      \end{tikzpicture}\par
+      \figleg{Réponse attendue : cinq niveaux.}{}
+  \end{columns}
+  \retenir{\textbf{\upshape Problématique :} jusqu'à quel niveau peut-on descendre, et avec quelle confiance, à partir d'imagerie non invasive ?}
+\end{frame}

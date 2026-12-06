@@ -1,0 +1,27 @@
+% Avec 27 coquillages, notre test de comparaison ne pouvait déclarer aucun rival meilleur.
+% Critère de toutes nos comparaisons : écart apparié d'exactitude équilibrée, bootstrap sur les coquillages, intervalle à 95 % qui exclut 0.
+% Pourquoi 4 : un rival qui change k coquillages laisse un écart nul dans tout tirage bootstrap qui ne contient aucun d'eux,
+% soit une part (1 - k/n)^n des tirages. n = 27 : k = 3 donne 4,2 % (> 2,5 %, la borne basse reste à 0), k = 4 donne 1,3 % (< 2,5 %).
+% À l'ordre (n = 19) : 3,8 % et 1,1 %, même seuil. Simulation qui le confirme : reports/puissance_juge.csv (4 changés : net dans 99,5 % et 100 %).
+% À ne pas dire : « aucune option n'est meilleure », « c'est le meilleur modèle ».
+\begin{frame}
+  \titre{Aucun test ne pouvait prouver qu'un autre modèle était meilleur}
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \node[anchor=west, font=\small] at (-2, 6) {\textbf{1.} Notre modèle, à la classe :};
+    \foreach \i in {1,...,27}{
+      \ifnum\i>25 \fill[alerte] ({50+(\i-1)*2.5}, 4.8) rectangle ++(2.1, 2.1);
+      \else \fill[accent] ({50+(\i-1)*2.5}, 4.8) rectangle ++(2.1, 2.1); \fi}
+    \node[anchor=west, font=\small, text=alerte] at (118, 6) {\textbf{2 erreurs}};
+
+    \node[anchor=west, font=\small] at (-2, -4) {\textbf{2.} Notre test : on retire au hasard, avec remise, de nouveaux jeux de 27 coquillages};
+    \node[anchor=west, font=\small] at (2.2, -9) {et on recalcule l'écart. Il est « sûr » si moins de 2,5 \% des tirages le donnent nul.};
+    \node[anchor=west, font=\small] at (2.2, -16) {Un rival corrige $k$ coquillages ; un tirage n'en contient aucun avec la probabilité};
+    \node[bloc, inner sep=4pt, font=\normalsize] at (40, -25) {$P = \left(1 - \dfrac{k}{27}\right)^{27}$};
+    \node[anchor=west, font=\small, align=left] at (68, -25)
+      {$k = 3$ : $P = 4{,}2\ \%$ \; {\color{alerte}pas sûr}\\[1pt] $k = 4$ : $P = 1{,}3\ \%$ \; {\color{accent}sûr}};
+
+    \node[faux, sanscesure, text width=118mm, inner sep=4pt, font=\small] at (60, -38)
+      {\textbf{3.} Il faut donc corriger 4 coquillages ; il n'y a que 2 erreurs : même un modèle parfait n'aurait pas « gagné ».};
+  \end{tikzpicture}\par
+  \retenir{Nous ne disons donc pas « c'est le meilleur modèle » mais « rien ne fait mieux : nous gardons le plus simple ».}
+\end{frame}

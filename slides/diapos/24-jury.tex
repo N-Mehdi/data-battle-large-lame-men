@@ -1,0 +1,27 @@
+% Les quatre coquillages du jury : une colonne par coquillage, la réponse descend jusqu'où elle est sûre.
+% 20_3 n'est plus dans le jury : ses images et son étiquette ont été reçues, il sert à l'entraînement (diapo 23b).
+% Correspondance, pour l'oral : Jury 1 = 6_1, Jury 2 = 14_1, Jury 3 = 16_1, Jury 4 = 20_6.
+\begin{frame}
+  \titre{Les quatre coquillages du jury : tous identifiés jusqu'au genre}
+  \centering
+  \vspace{3mm}
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \foreach \niv [count=\i] in {Classe, Ordre, Famille, Genre}{
+      \node[anchor=east, font=\scriptsize\bfseries] at (-2, -\i*7) {\niv};}
+    \foreach \j/\nb/\c/\o/\f/\g/\note in {
+        1/4/Gastéropode/Lepetellida/Haliotidae/\textit{Haliotis}/{},
+        2/4/Bivalve/Pteriida/Pteriidae/\textit{Pinctada}/{},
+        3/4/Bivalve/Pteriida/Pteriidae/\textit{Pinctada}/{},
+        4/4/Gastéropode/Lepetellida/Haliotidae/\textit{Haliotis}/{la lumière confirme}}{
+      \pgfmathsetmacro{\x}{(\j-1)*25+24.5}
+      \node[font=\scriptsize\bfseries] at (\x, 0) {Jury \j};
+      \foreach \t [count=\i] in {\c, \o, \f, \g}{
+        \ifnum\i>\nb
+          \node[bloc, dashed, draw=gris, text=gris, text width=20mm, inner sep=2.2pt, font=\tiny] at (\x, -\i*7) {arrêt};
+        \else
+          \node[bloc, text width=20mm, inner sep=2.2pt, font=\tiny] at (\x, -\i*7) {\t};
+        \fi}
+      \node[font=\tiny, text=gris, text width=22mm, align=center] at (\x, -35) {\note};}
+  \end{tikzpicture}\par
+  \retenir{Deux ormeaux (\textit{Haliotis}) et deux huîtres perlières (\textit{Pinctada}) ; nous n'avons pas leurs étiquettes pour le vérifier.}
+\end{frame}

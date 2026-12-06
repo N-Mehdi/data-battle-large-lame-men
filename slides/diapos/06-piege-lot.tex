@@ -1,0 +1,30 @@
+% Le piège : lot et taxon se confondent ; le modèle peut reconnaître la séance de photo.
+% Sources : R66 (par image : 0,91, 876 images), R55 (par coquillage : 0,92), R56 (par lot : 0,85) ;
+% R357 (deviner le lot à partir de l'image : 0,89, hasard 0,25 ; 16 coquillages de 4 lots).
+\begin{frame}
+  \titre{Piège : le modèle peut reconnaître la séance photo au lieu de la nacre}
+  \begin{columns}[c, onlytextwidth]
+    \column{.50\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1mm, y=1mm]
+        \node[bloc, sanscesure, text width=52mm, inner sep=4pt, font=\footnotesize] (lot) at (0, 0)
+          {Un lot = \textbf{un seul groupe},\\photographié \textbf{le même jour}};
+        \node[appris, sanscesure, text width=22mm, inner sep=3pt, font=\scriptsize] (bon) at (-15, -13)
+          {\textbf{la nacre}\\{\color{gris}ce que l'on veut}};
+        \node[faux, sanscesure, text width=22mm, inner sep=3pt] (rac) at (15, -13)
+          {\textbf{la séance}\\lumière, netteté};
+        \draw[fleche] (lot.south -| bon.north) -- (bon.north);
+        \draw[fleche] (lot.south -| rac.north) -- (rac.north);
+        \node[bloc, sanscesure, text width=52mm, inner sep=4pt, font=\footnotesize] (rep) at (0, -26)
+          {Les deux mènent à la bonne réponse,\\\textbf{en apparence}};
+        \draw[fleche] (bon.south) -- (bon.south |- rep.north);
+        \draw[fleche] (rac.south) -- (rac.south |- rep.north);
+        \node[sanscesure, text width=56mm, align=center, font=\scriptsize] at (0, -36)
+          {Preuve : le modèle devine le lot d'une image\\dans \textbf{89 \%} des cas (hasard : 25 \%).};
+      \end{tikzpicture}
+    \column{.44\textwidth}
+      \includegraphics[width=.86\linewidth]{figures/fuite.pdf}
+      \figleg{Score selon ce que l'on cache pour le test.}{Plus le test est strict, plus le score baisse.}
+  \end{columns}
+  \retenir{Donc : on teste toujours sur un lot entier que le modèle n'a jamais vu. À l'ordre, 0,85 est le chiffre honnête.}
+\end{frame}

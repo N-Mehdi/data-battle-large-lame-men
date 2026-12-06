@@ -1,0 +1,39 @@
+% Notre réponse, et ce que veulent dire les deux chiffres.
+% Sources : R54 (classe, par lot : 0,93 [0,83 ; 1,00]) ; R56 (ordre, par lot : 0,85 [0,69 ; 1,00]).
+% Hasard : 2 classes (0,50) ; 3 ordres évaluables par lot, Lepetellida, Trochida, Pteriida (0,33).
+\begin{frame}
+  \titre{Notre réponse : descendre tant que c'est sûr, sinon s'arrêter}
+  \begin{columns}[c, onlytextwidth]
+    \column{.50\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1mm, y=1mm]
+        \foreach \niv [count=\i] in {Classe, Ordre, Famille, Genre, Espèce}{
+          \node[anchor=east, font=\scriptsize\bfseries] at (0, -\i*7.4) {\niv};}
+        \node[font=\scriptsize, text=gris] at (17, -1.5) {exemple 1};
+        \foreach \t [count=\i] in {Gastéropode, Lepetellida, Haliotidae, \textit{Haliotis}}{
+          \node[bloc, text width=24mm, inner sep=2.6pt] at (17, -\i*7.4) {\t};}
+        \node[bloc, dashed, draw=gris, text=gris, text width=24mm, inner sep=2.6pt] at (17, -37) {pas sûr : arrêt};
+        \node[font=\scriptsize, text=gris] at (47, -1.5) {exemple 2};
+        \foreach \t [count=\i] in {Gastéropode, Trochida}{
+          \node[bloc, text width=24mm, inner sep=2.6pt] at (47, -\i*7.4) {\t};}
+        \node[bloc, dashed, draw=gris, text=gris, text width=24mm, inner sep=2.6pt] at (47, -22.2) {pas sûr : arrêt};
+      \end{tikzpicture}\par
+      \figleg{Deux réponses rendues.}{Le modèle ne donne un niveau que s'il est sûr.}
+    \column{.46\textwidth}
+      {\small Sur des coquillages \textbf{jamais vus} par le modèle :\par}
+      \vspace{3mm}
+      \begin{tikzpicture}[x=1mm, y=1mm]
+        \node[anchor=west, font=\small\bfseries] at (0, 0) {Classe};
+        \node[anchor=west, font=\scriptsize, text=gris] at (0, -4) {gastéropode ou bivalve};
+        \node[anchor=east, font=\fontsize{24}{26}\selectfont\bfseries, text=accent] at (60, -1.5) {0,93};
+        \node[anchor=west, font=\small\bfseries] at (0, -15) {Ordre};
+        \node[anchor=west, font=\scriptsize, text=gris] at (0, -19) {parmi trois ordres};
+        \node[anchor=east, font=\fontsize{24}{26}\selectfont\bfseries, text=accent] at (60, -16.5) {0,85};
+        \node[anchor=east, font=\scriptsize, text=gris] at (60, -6.5) {hasard : 0,50};
+        \node[anchor=east, font=\scriptsize, text=gris] at (60, -21.5) {hasard : 0,33};
+      \end{tikzpicture}\par
+      \vspace{3mm}
+      {\scriptsize\color{gris} Le score : la part de bonnes réponses, calculée groupe par groupe puis moyennée, pour qu'un groupe rare compte autant qu'un groupe fréquent (\textit{balanced accuracy}). 1 = tout juste.\par}
+  \end{columns}
+  \retenir{Environ 9 coquillages sur 10 bien classés à la classe, et 8 sur 10 à l'ordre, au delà le modèle pourrait hésiter}
+\end{frame}

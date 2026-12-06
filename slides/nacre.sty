@@ -1,0 +1,108 @@
+% Thème du diaporama Nacre : allure d'article de recherche. Fond blanc, texte noir, une seule couleur d'accent,
+% police à empattements, figures et tableaux numérotés avec légende.
+% Compile avec pdfLaTeX (réglage par défaut d'Overleaf).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{nacre}[2026/12/05 Diaporama Nacre]
+
+\usetheme[progressbar=frametitle, numbering=fraction, sectionpage=progressbar, block=transparent]{metropolis}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+% Palatino (mathpazo, présent dans toute distribution) pour le texte et les formules.
+\usefonttheme{serif}
+\RequirePackage{mathpazo}
+\RequirePackage[french]{babel}
+\RequirePackage{graphicx, booktabs, calc, array}
+% Colonne de tableau à largeur fixe, alignée à gauche (pas de justification dans les cellules étroites)
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\RequirePackage{tikz}
+\usetikzlibrary{babel, arrows.meta, positioning, calc, fit, backgrounds, patterns}
+
+% ---------- couleurs : noir, gris, un bleu foncé
+\definecolor{nuit}{HTML}{111111}     % texte et titres
+\definecolor{perle}{HTML}{FFFFFF}    % fond
+\definecolor{accent}{HTML}{1B365D}   % bleu foncé : ce qui est retenu
+\definecolor{gris}{HTML}{555555}     % texte secondaire
+\definecolor{clair}{HTML}{BFBFBF}    % filets
+\definecolor{alerte}{HTML}{8C2D19}   % erreurs, limites
+
+\setbeamercolor{normal text}{fg=nuit, bg=perle}
+\setbeamercolor{frametitle}{fg=nuit, bg=perle}
+\setbeamercolor{alerted text}{fg=alerte}
+\setbeamercolor{example text}{fg=accent}
+\setbeamercolor{progress bar}{fg=nuit, bg=clair}
+\setbeamercolor{title separator}{fg=nuit}
+\setbeamercolor{footline}{fg=gris}
+\setbeamercolor{itemize item}{fg=nuit}
+\setbeamercolor{itemize subitem}{fg=nuit}
+\setbeamercolor{section in toc}{fg=nuit}
+\setbeamercolor{subsection in toc}{fg=gris}
+
+% ---------- gabarits
+\setbeamersize{text margin left=10mm, text margin right=10mm}
+\setbeamerfont{frametitle}{series=\bfseries, size=\large}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\footnotesize--}}
+\setbeamertemplate{itemize subitem}{--}
+% Pied de page : la ligne de la grille d'évaluation à laquelle la diapo répond. Usage : \critere{Performance de la solution}
+\newcommand{\critcourant}{}
+\newcommand{\critere}[1]{\gdef\critcourant{#1}}
+\setbeamertemplate{frame footer}{%
+  \ifx\critcourant\empty Nacre \textperiodcentered{} Data Challenge IA Pau 2026%
+  \else{\color{nuit}\textbf{Critère de la grille :} \critcourant}\fi}
+
+% Filet fin sous le titre : la partie déjà parcourue est noire, le reste gris clair.
+\makeatletter
+\setbeamertemplate{progress bar in head/foot}{%
+  \nointerlineskip
+  \setlength{\metropolis@progressinheadfoot}{%
+    \paperwidth * \ratio{\insertframenumber pt}{\inserttotalframenumber pt}}%
+  \begin{beamercolorbox}[wd=\paperwidth]{progress bar in head/foot}%
+    \begin{tikzpicture}
+      \fill[clair] (0,0) rectangle (\paperwidth, 0.6pt);
+      \fill[nuit] (0,0) rectangle (\metropolis@progressinheadfoot, 0.6pt);
+    \end{tikzpicture}%
+  \end{beamercolorbox}%
+}
+\makeatother
+
+% ---------- éléments récurrents
+% Repère « Qn » : la diapo répond à la question n du sujet. Usage : \frametitle{Titre \Q{4}}
+\newcommand{\pastille}[1]{\tikz[baseline=(q.base)]{\node[q] (q) {Q#1};}}
+\newcommand{\Q}[1]{\hfill\pastille{#1}}
+\newcommand{\QQ}[2]{\hfill\pastille{#1}\hspace{3pt}\pastille{#2}}
+\tikzset{q/.style={draw=gris, line width=0.4pt, text=gris, font=\scriptsize, inner xsep=3pt, inner ysep=1.5pt}}
+% Têtière de colonne et liste courte
+\newcommand{\tetiere}[1]{{\small\bfseries #1\par}\vspace{3pt}}
+\newenvironment{points}{\begin{itemize}\small\setlength{\itemsep}{5pt}\setlength{\parskip}{0pt}}{\end{itemize}}
+\setlength{\leftmargini}{1.05em}
+
+% Légendes numérotées, comme dans un article : « Figure 3. Titre. Détail. »
+\newcounter{nfigure}
+\newcounter{ntableau}
+\newcommand{\figleg}[2]{\refstepcounter{nfigure}\vspace{2.5pt}%
+  {\footnotesize\raggedright\textbf{Figure \thenfigure.} \textbf{#1} {\color{gris}#2}\par}}
+\newcommand{\tableg}[2]{\refstepcounter{ntableau}%
+  {\footnotesize\raggedright\textbf{Tableau \thentableau.} \textbf{#1} {\color{gris}#2}\par}\vspace{3pt}}
+% Phrase de conclusion d'une diapo : une ligne, en bas.
+\newcommand{\retenir}[1]{\vfill{\small\itshape #1\par}\vspace{1.5mm}}
+
+% Notes de l'orateur (constat, choix, vérification) : dites à l'oral, non affichées.
+\newcommand{\raisonnement}[3]{}
+
+\newcommand{\source}[1]{{\scriptsize\color{gris}#1\par}}
+\newcommand{\legendeimage}[1]{{\footnotesize #1\par}}
+\newcommand{\chiffre}[1]{{\bfseries #1}}
+% Ligne du plan : numéro, titre de la partie.
+\newcommand{\planligne}[2]{{\normalsize\makebox[8mm][l]{\bfseries #1.}#2\par}\vspace{5mm}}
+
+% ---------- schémas : traits fins, angles droits, pas de couleur de fond
+\tikzset{
+  >={Stealth[length=4.5pt, width=4pt]},
+  fleche/.style={->, line width=0.6pt, color=nuit},
+  bloc/.style={draw=nuit, line width=0.5pt, fill=white, align=center, font=\scriptsize, inner sep=4pt},
+  appris/.style={bloc, line width=1.2pt},
+  gele/.style={bloc, fill=black!7},
+  legende/.style={font=\tiny, text=gris, align=center},
+  titrebloc/.style={font=\scriptsize\bfseries, text=nuit},
+  sanscesure/.style={execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 }},
+}

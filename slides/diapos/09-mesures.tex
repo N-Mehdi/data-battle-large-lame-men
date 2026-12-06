@@ -1,0 +1,14 @@
+% Les quatre façons de décrire une image, chacune montrée par deux images côte à côte, sans légende.
+% Vignettes : scripts/figures_pitch_donnees.py. Sources : R842-R845 (gris) ; HISTORIQUE l.345 (spectres) ; DECISIONS l.24 (iridescence).
+% Paires : 3_1 ×200 / ×1500 ; 3_1 couleur / gris ; gros motifs (3_1 ×1500) / motifs fins (15_1 ×500) ; ormeau 20_5 à 0° / 40°.
+% À dire : texture = de loin, de près ; couleur = en noir et blanc, mêmes scores ; motifs = gros ou fins ; iridescence = la couleur change avec l'angle.
+\providecommand{\vign}[2]{\begin{minipage}[t]{.34\textwidth}\centering
+    \includegraphics[width=\linewidth]{figures/#1.jpg}\par\vspace{1pt}
+    {\small\textbf{#2}\par}\end{minipage}}
+\begin{frame}
+  \titre{Quatre façons de décrire une image}
+  \centering
+  \vign{m_texture}{Texture}\hspace{8mm}\vign{m_couleur}{Couleur}\par\medskip
+  \vign{m_motifs}{Taille des motifs}\hspace{8mm}\vign{m_iridescence}{Iridescence}\par
+  \retenir{La texture porte la biologie : c'est elle que le modèle apprend à lire.}
+\end{frame}

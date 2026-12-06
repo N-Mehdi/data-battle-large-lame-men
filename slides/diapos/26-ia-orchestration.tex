@@ -1,0 +1,54 @@
+% NOUVEAU (récit). La diapo IA, autour du schéma d'orchestration par fichiers .md.
+% Les trois rubriques de la grille : utilisation, appropriation, ce que nous avons construit au-delà.
+% Sources : CLAUDE.md (trois rôles, huit règles) ; .claude/skills (3 skills) ; memory/MISSION-NUIT.md ; memory/TASKS.md (T01 à T68) ;
+% memory/DECISIONS.md (43 entrées qui commencent par « AVANT ») ; memory/RESULTS.md (1 031 lignes, toutes écrites par le juge ;
+% l'historique git ne montre aucune ligne de résultat retouchée) ; HISTORIQUE.md (code relu par un sous-agent avant les données : six défauts).
+% À ne pas dire : « trois agents ont travaillé en parallèle ». L'organisation était prévue pour trois sessions ; depuis vendredi
+% après-midi une seule session tient les trois rôles. Les sous-agents ont servi à relire le code et à lire le dépôt.
+\begin{frame}
+  \titre{Notre utilisation de l'IA : un assistant dirigé par nos fichiers de règles}
+  \begin{columns}[c, onlytextwidth]
+    \column{.69\textwidth}
+      \begin{tikzpicture}[x=1mm, y=1mm]
+        \node[appris, text width=13mm, minimum height=13mm] (nous) at (7.9, -19.5) {\textbf{Nous}\\trois\\étudiants};
+        \node[bloc, sanscesure, text width=30mm] (cons) at (37.2, -4.5)
+          {\textbf{Consignes écrites}\\{\color{gris}CLAUDE.md, 3 skills,\\MISSION-NUIT.md}};
+        \node[bloc, sanscesure, draw=accent, line width=1pt, text width=30mm] (ia) at (37.2, -19.5)
+          {\textbf{L'assistant IA}\\{\color{gris}une session, trois rôles}\\data-juge \textperiodcentered{} micro \textperiodcentered{} macro};
+        \node[bloc, sanscesure, text width=30mm] (juge) at (37.2, -34.5)
+          {\textbf{Juge commun}\\{\color{gris}par coquillage,\\sur un lot jamais vu}};
+        \node[fichier, sanscesure, text width=30mm] (tasks) at (78, -2.85) {\textbf{TASKS.md}\\{\color{gris}68 tâches suivies}};
+        \node[fichier, sanscesure, text width=30mm] (dec) at (78, -13.95) {\textbf{DECISIONS.md}\\{\color{gris}43 critères écrits avant}};
+        \node[fichier, sanscesure, text width=30mm] (hist) at (78, -25.05) {\textbf{HISTORIQUE.md}\\{\color{gris}problèmes et solutions}};
+        \node[fichier, sanscesure, text width=30mm] (res) at (78, -36.15) {\textbf{RESULTS.md}\\{\color{gris}1\,031 lignes, 0 retouchée}};
+        \node[draw=gris, dashed, line width=0.4pt, inner sep=1.6mm, fit=(tasks)(res)] (mem) {};
+        \node[font=\scriptsize\bfseries, text=gris, anchor=south, inner sep=1.5pt] at (mem.north) {Mémoire partagée, sous git};
+        \draw[fleche] (nous.north) |- (cons.west);
+        \node[surfleche, fill=none, anchor=south west, align=left, inner sep=0pt] at (0, -3.6) {nous écrivons,\\nous corrigeons};
+        \draw[fleche] (cons) -- (ia) node[surfleche, fill=none, midway, left=1pt] {lues au démarrage};
+        \draw[fleche] (ia) -- (juge) node[surfleche, fill=none, midway, left=1pt] {lance l'essai};
+        \coordinate (tronc) at ([xshift=2.6mm]ia.east);
+        \draw[fleche] (ia.east) -- (tronc) |- (tasks.west);
+        \draw[fleche] (ia.east) -- (tronc) |- (dec.west);
+        \draw[fleche] (ia.east) -- (tronc) |- (hist.west);
+        \draw[fleche] (juge.east) -- (juge.east -| res.west);
+        \draw[fleche, accent] (mem.south) -- ++(0, -2.6) -| (nous.south);
+        \node[surfleche, text=accent] at ([yshift=-2.6mm]juge.south |- mem.south) {nous relisons, nous tranchons};
+      \end{tikzpicture}\par
+      \figleg{L'orchestration par fichiers.}{Prévue pour trois sessions ; tenue par une seule.}
+    \column{.29\textwidth}
+      \tetiere{1. Utilisation}
+      {\small Il code, lance les calculs, consigne chaque essai.\par}
+      \vspace{3mm}
+      \tetiere{2. Appropriation}
+      {\small Nos règles d'abord ; chaque chiffre relu dans le registre.\par}
+      \vspace{3mm}
+      \tetiere{3. Au-delà}
+      {\small La règle d'arrêt (9 fois sur 10, puis 3 fois sur 4) est la nôtre.\par}
+  \end{columns}
+  \retenir{L'IA a multiplié les essais ; les règles et les choix sont les nôtres.}
+  \dire{Utilisation : l'assistant écrit le code, lance les calculs et consigne chaque essai ; un sous-agent relit le code.
+    Appropriation : nos règles sont écrites d'abord ; chaque chiffre est relu dans le registre ; ce qui n'est pas démontré est refusé.
+    Au-delà : la règle de réponse (90 \%, puis 75 \%, arrêt au genre, taxon rare) est une décision de l'équipe.
+    L'organisation était prévue pour trois sessions en parallèle ; une seule a tenu les trois rôles.}
+\end{frame}

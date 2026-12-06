@@ -1,0 +1,9 @@
+% Première mesure sur les pixels bruts, sans modèle : luminosité et netteté de chaque image, par lot.
+% Figure : scripts/figures_pitch_donnees.py (reports/explo/images.csv, 981 images étiquetées).
+% 98 % des images entre 46 % et 75 % de luminosité (HISTORIQUE l.343) ; lot 20 plus sombre et moins net (HISTORIQUE l.313).
+\begin{frame}
+  \titre{Chaque séance photo laisse sa trace : le lot 20 ne ressemble pas aux autres}
+  {\centering\includegraphics[width=.74\linewidth]{figures/lumiere.pdf}\par}
+  \figleg{Un point = une image, mesurée sur ses pixels bruts ; un trait = la valeur typique du lot.}{Les douze premiers lots se ressemblent ; le lot 20, photographié séparément, est plus flou et plus irrégulier.}
+  \retenir{Ces écarts n'ont rien de biologique : un bon modèle doit les ignorer.}
+\end{frame}

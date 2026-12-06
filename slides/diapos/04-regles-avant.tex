@@ -1,0 +1,16 @@
+% Les trois règles écrites avant d'avoir les données.
+% Sources : memory/DECISIONS.md, trois premières lignes.
+\begin{frame}
+  \titre{Avant de voir les données, nous avons fixé trois règles}
+  \centering
+  \vspace{4mm}
+  \begin{tikzpicture}
+    \foreach \k/\x/\t/\p in {
+      1/0/{Jugement par coquillage, pas par image}/{Images intra coquillage trop similaire ( data leak )},
+      2/48/{Commencer par le plus simple}/{on ne complique que si c'est nettement mieux},
+      3/96/{3 coquillages pour noter un groupe}/{sinon, la réponse s'arrête au niveau au-dessus}}{
+      \node[bloc, sanscesure, anchor=north, text width=40mm, minimum height=30mm, align=center, inner sep=5pt] (b\k) at (\x mm, 0)
+        {{\fontsize{26}{28}\selectfont\bfseries\color{accent}\k}\\[6pt]{\small\bfseries \t}\\[5pt]{\scriptsize\color{gris}\p}};}
+  \end{tikzpicture}\par
+  \retenir{Fixées avant les résultats, elles nous ont empêchés d'adapter les règles à ce qui nous arrangeait.}
+\end{frame}

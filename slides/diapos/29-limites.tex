@@ -1,0 +1,21 @@
+% Ce qui limite : la courbe d'apprentissage
+% (reprise de la version « article », pitch/main.tex)
+\begin{frame}
+  \titre{Ce qui limite : le nombre de lots, pas le modèle}
+  \begin{columns}[c, onlytextwidth]
+    \column{.47\textwidth}
+      \includegraphics[width=\linewidth]{figures/apprentissage.pdf}
+      \figleg{Courbe d'apprentissage.}{Score par lot selon la part des lots utilisée.}
+    \column{.47\textwidth}
+      \begin{points}
+        \item La courbe monte encore : aucun plateau.
+        \item Mêmes erreurs, quel que soit le modèle.
+        \item Taxons d'un seul coquillage ou d'un seul lot : non vérifiables.
+        \item Le nom « Pteriida » n'est plus reconnu par la base de référence (WoRMS) : signalé.
+      \end{points}
+  \end{columns}
+  \raisonnement
+    {Changer de réseau, de couche ou de classifieur ne déplace jamais les erreurs.}
+    {Arrêter de changer de modèle ; relire les essais coquillage par coquillage.}
+    {Sans étiquette, le plus proche voisin hors lot est de la même classe 25 fois sur 27.}
+\end{frame}

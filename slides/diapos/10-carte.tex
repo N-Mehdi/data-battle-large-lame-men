@@ -1,0 +1,15 @@
+% La carte sans étiquettes : ACP (analyse en composantes principales) des descriptions moyennes de chaque coquillage
+% par le réseau de vision pré-entraîné, axes appris sur le jeu étiqueté, sans étiquettes.
+% Figure : scripts/figures_pitch_donnees.py (reports/explo/coquillages.csv). Voisins : HISTORIQUE l.113.
+\begin{frame}
+  \titre{Sans aucune étiquette, les coquillages se rangent d'eux-mêmes}
+  \begin{columns}[c, onlytextwidth]
+    \column{.64\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figures/carte.pdf}
+    \column{.32\textwidth}
+      \small\textbf{Une ACP} (analyse en composantes principales) : chaque coquillage, décrit par un réseau de vision tout prêt (sans étiquettes), résumé en deux axes.\par\bigskip
+      \grandchiffre{9 sur 10}{ont pour plus proche voisin, hors de leur lot, un coquillage de la même classe (hasard : 5 sur 10)}
+  \end{columns}
+  \retenir{La biologie se voit déjà dans les images, avant tout apprentissage.}
+\end{frame}

@@ -1,0 +1,32 @@
+% Le problème, précisément : ce qui entre, ce qui doit sortir, et les contraintes.
+% Sources : memory/CONTEXT.md (981 images micro, 27 coquillages, 13 lots ; réflectance : lot 20 seulement, 5 coquillages étiquetés et 1 du jury).
+\begin{frame}
+  \titre{Le problème, précisément : d'images de nacre à l'animal d'origine}
+  \centering
+  \begin{tikzpicture}
+    % entrée
+    \node[titrebloc] (te) at (0, 0) {Ce que l'on a};
+    \node[inner sep=0pt, below=2mm of te] (img) {\includegraphics[width=24mm]{figures/archi_image.jpg}};
+    \node[legende, font=\scriptsize, below=1.5pt of img, text width=36mm] (limg) {au microscope, trois grossissements};
+    \node[inner sep=0pt, below=2.5mm of limg] (bande) {\includegraphics[width=32mm]{figures/bande_ormeau.jpg}};
+    \node[legende, font=\scriptsize, below=1.5pt of bande, text width=40mm] {sous dix éclairages (5 coquillages)};
+    % modèle
+    \node[appris, minimum height=13mm, text width=22mm, font=\small] (mod) at (46mm, -19mm) {\textbf{notre modèle}};
+    \draw[fleche] ([xshift=1mm]img.east) -- (mod.west);
+    \draw[fleche] ([xshift=1mm]bande.east) -- (mod.west);
+    % sortie
+    \node[titrebloc] at (94mm, 0) {Ce que l'on cherche};
+    \node[bloc, sanscesure, text width=42mm, inner sep=5pt, font=\small] (sortie) at (94mm, -19mm)
+      {\textbf{L'origine biologique de la nacre}\\[5pt]{\footnotesize classe \textcolor{gris}{›} ordre \textcolor{gris}{›} famille \textcolor{gris}{›} genre \textcolor{gris}{›} espèce}\\[4pt]{\scriptsize\color{gris} jusqu'au niveau taxonomique le plus précis possible}};
+    \draw[fleche] (mod.east) -- (sortie.west);
+  \end{tikzpicture}\par
+  \vspace{2mm}
+  \begin{tikzpicture}
+    \node[font=\scriptsize\bfseries, text=gris, anchor=east] at (-21mm, 0) {Difficultés};
+    \foreach \x/\t in {0/{\textbf{28 coquillages} étiquetés seulement },
+                      42/{\textbf{13 lots} : des coquillages rangés et photographiés ensemble},
+                      84/{\textbf{Jugé sur des coquillages} que le modèle n'a jamais vus}}{
+      \node[bloc, sanscesure, fill=black!4, draw=clair, text width=37mm, minimum height=8mm, font=\scriptsize] at (\x mm, 0) {\t};}
+  \end{tikzpicture}\par
+  \retenir{Objectif : une réponse fiable à chaque niveau, et savoir gérer l'incertitude}
+\end{frame}

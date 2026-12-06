@@ -1,0 +1,40 @@
+% Chaîne de traitement, sans détail technique : un réseau de vision tout prêt décrit, un classifieur simple décide.
+\begin{frame}
+  \titre{Le modèle : un réseau tout prêt décrit l'image, un classifieur simple décide}
+  \centering
+  \vspace{1mm}
+  \begin{tikzpicture}
+    \node[inner sep=0pt] (img) {\includegraphics[width=26mm]{figures/archi_image.jpg}};
+    \begin{scope}[shift={(img.south west)}]
+      \draw[white, line width=0.5pt, step=4.5mm, shift={(4mm, 0.75mm)}] (0,0) grid (18mm, 18mm);
+    \end{scope}
+    \node[legende, font=\scriptsize, below=2pt of img] (leg) {\textbf{16 carrés de 224 pixels}\\par image};
+
+    \node[gele, sanscesure, right=6mm of img, minimum height=19mm, text width=27mm, font=\footnotesize] (dino)
+      {\textbf{Réseau de vision}\\pré-entraîné\\{\color{gris}(DINOv2)}};
+    \node[legende, font=\scriptsize, below=2pt of dino] {\textbf{utilisé tel quel},\\jamais modifié};
+
+    \node[bloc, sanscesure, right=6mm of dino, minimum height=19mm, text width=24mm, font=\footnotesize] (vec)
+      {\textbf{Features}\\extraites par\\le réseau de vision};
+
+    \node[appris, sanscesure, right=6mm of vec, minimum height=19mm, text width=27mm, font=\footnotesize] (clf)
+      {\textbf{Classifieur simple}\\{\color{gris}(régression\\logistique)}};
+    \node[legende, font=\scriptsize, below=2pt of clf] {\textbf{seule partie qui apprend}\\sur nos 28 coquillages};
+
+    \draw[fleche] (img) -- (dino);
+    \draw[fleche] (dino) -- (vec);
+    \draw[fleche] (vec) -- (clf);
+
+    \node[bloc, sanscesure, anchor=north east, text width=56mm, align=left, inner sep=5pt, font=\footnotesize] (rep) at ([yshift=-12mm]clf.south east)
+      {\textbf{Réponse niveau par niveau}\\{\color{gris}on descend tant que le modèle est sûr ;\\sinon on s'arrête}};
+    \draw[fleche] (clf.east) -- ++(3mm,0) |- (rep.east);
+
+    \node[inner sep=0pt, anchor=west] (bande) at (img.west |- rep.west) {\includegraphics[width=34mm]{figures/bande_ormeau.jpg}};
+    \node[legende, font=\scriptsize, below=2pt of bande] {photos sous dix éclairages\\(quand elles existent)};
+    \node[bloc, sanscesure, right=5mm of bande, text width=27mm, font=\footnotesize] (irid) {\textbf{Iridescence}\\{\color{gris}la couleur change-t-elle avec l'angle ?}};
+    \draw[fleche] (bande) -- (irid);
+    \draw[fleche] (irid.east) -- (rep.west);
+  \end{tikzpicture}\par
+  {\scriptsize\color{gris}Pourquoi 224 pixels : c'est la taille que le réseau attend, donc aucune image réduite, aucun détail perdu. Pourquoi 16 : en prendre 46 donne le même score, pour trois fois plus de calcul.\par}
+  \retenir{Rien de lourd à entraîner : avec 28 coquillages, seul un classifieur simple apprend.}
+\end{frame}

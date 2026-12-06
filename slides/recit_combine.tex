@@ -1,0 +1,74 @@
+% Diaporama du pitch Nacre : le parcours dans l'ordre où il s'est passé, sans dates.
+% Une diapo par idée : un titre qui dit ce qu'il faut retenir, une figure, une phrase.
+%
+% Une ligne = une diapo du dossier diapos/. Pour changer l'ordre : déplacer, copier ou supprimer des lignes.
+%   \diapo{nom}                  la diapo diapos/nom.tex, avec son titre d'origine
+%   \diapo[Un autre titre]{nom}  la même diapo, avec un autre titre
+%   \acte{...}                   l'étape du récit, écrite en petit au-dessus des titres qui suivent
+% Compilateur : pdfLaTeX, deux compilations.
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage{recit}
+% \nomsdiapostrue                % écrit le nom du fichier de chaque diapo en pied de page
+% \setbeameroption{show notes}    % ajoute une page de notes de l'orateur après les diapos qui en ont
+
+\renewcommand{\soustitre}{Vingt-huit coquillages, une réponse qui sait s'arrêter}
+
+\begin{document}
+
+\diapo{00-titre}
+
+\acte{Le problème}
+\diapo{01-probleme}
+\diapo{02-definition}
+\diapo{03-reponse}
+
+\acte{Étape 1 \textperiodcentered{} fixer les règles}
+\diapo{04-regles-avant}
+
+\acte{Étape 2 \textperiodcentered{} comprendre les données}
+\diapo[Une centaine de coquillages attendus, 28 reçus, rangés en 13 lots]{05-donnees-27}
+\diapo{06-piege-lot}
+\diapo{07-lumiere}
+\diapo{08-nettoyer}
+\diapo{09-mesures}
+\diapo{10-carte}
+\diapo{11-motifs}
+
+\acte{Étape 3 \textperiodcentered{} un premier modèle, simple}
+\diapo{12-architecture}
+\diapo{13-pourquoi-vision}
+\diapo{14-pourquoi-reglog}
+\diapo{15-f1-erreurs}
+
+\acte{Étape 4 \textperiodcentered{} chercher mieux}
+\diapo{16-mur}
+\diapo{17-score-parfait}
+\diapo{18-critere-aveugle}                                                                            % peut sauter
+
+\acte{Étape 5 \textperiodcentered{} comprendre les erreurs}
+\diapo{19-gris}                                                                                          % peut sauter
+\diapo{20-flou}
+\diapo{21-iridescence-indice}
+
+\acte{Étape 6 \textperiodcentered{} la réponse finale}
+\diapo{22-arret}
+\diapo{23-vote-tuiles}                                                                                % peut sauter
+\diapo{23b-modele-28}
+\diapo{24-jury}
+\diapo[Démo : une fiche par coquillage]{25-interface}
+
+\acte{Notre façon de travailler}
+\diapo[Un assistant IA, tenu par des règles écrites dans des fichiers]{26-ia-orchestration}
+
+\acte{Impacts}
+\diapo[Effet direct faible ; le vrai risque est une confiance excessive]{27-impacts-arbre}
+\diapo{28-impacts-alternatives}
+
+\acte{La suite}
+\diapo[Pour progresser, il faut de nouveaux lots, pas un plus gros modèle]{29-limites}
+\diapo{30-apres-fiche}                                                                                % peut sauter
+\diapo{31-conclusion}
+
+\diapo{32-merci}
+
+\end{document}

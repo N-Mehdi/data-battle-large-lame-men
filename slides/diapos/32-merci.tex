@@ -1,0 +1,10 @@
+% Dernière diapo : elle reste à l'écran pendant les questions.
+\begin{frame}[plain, noframenumbering]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[font=\Huge\bfseries, text=accent] at ([yshift=10mm]current page.center) {Merci de votre écoute};
+    \node[font=\large, text=gris] at ([yshift=-2mm]current page.center) {};
+    \node[font=\normalsize] at ([yshift=-12mm]current page.center) {Noé \textperiodcentered{} Mehdi \textperiodcentered{} Ali};
+    \node[anchor=south, inner sep=0pt] at ([yshift=9mm]current page.south)
+      {\includegraphics[width=\paperwidth]{figures/bande_ormeau.jpg}};
+  \end{tikzpicture}
+\end{frame}

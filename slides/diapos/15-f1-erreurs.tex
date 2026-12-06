@@ -1,0 +1,24 @@
+% Résultat du premier modèle : 27 carrés par niveau, un par coquillage ; juste, faux, ou vide quand on ne peut pas vérifier.
+% Sources : R54 à R57 (par lot) : classe 0,93, 2 erreurs sur 27 ; ordre 0,85, 3 sur 19 ; famille 0,86, 2 sur 13 ; genre 1,00, 0 sur 13.
+% Carré vide : coquillage dont le groupe n'existe que dans son propre lot ; tester sur un lot jamais vu est alors impossible.
+% Espèce : chaque espèce tient dans un seul lot, rien n'est vérifiable.
+\begin{frame}
+  \titre{Sur des coquillages jamais vus : 2 erreurs sur 27 à la classe, 3 sur 19 à l'ordre}
+  \centering
+  \vspace{1mm}
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \node[anchor=west, font=\scriptsize\bfseries, text=gris] at (95, 6) {score};
+    \foreach \niv/\n/\f/\s/\y in {Classe/27/2/{0,93}/0, Ordre/19/3/{0,85}/-8, Famille/13/2/{0,86}/-16, Genre/13/0/{1,00}/-24}{
+      \node[anchor=east, font=\small\bfseries] at (-2, \y) {\niv};
+      \pgfmathtruncatemacro{\juste}{\n-\f}
+      \foreach \i in {1,...,27}{
+        \ifnum\i>\n \draw[clair, line width=0.5pt] ({(\i-1)*3.4+0.25}, \y-1.15) rectangle ++(2.3, 2.3);
+        \else\ifnum\i>\juste \fill[alerte] ({(\i-1)*3.4}, \y-1.4) rectangle ++(2.8, 2.8);
+        \else \fill[accent] ({(\i-1)*3.4}, \y-1.4) rectangle ++(2.8, 2.8); \fi\fi}
+      \node[anchor=west, font=\small\bfseries, text=accent] at (95, \y) {\s};}
+    \fill[accent] (0, -35) rectangle ++(2.8, 2.8); \node[anchor=west, font=\scriptsize] at (4.5, -33.6) {juste};
+    \fill[alerte] (20, -35) rectangle ++(2.8, 2.8); \node[anchor=west, font=\scriptsize] at (24.5, -33.6) {faux};
+    \draw[clair, line width=0.5pt] (40.25, -34.75) rectangle ++(2.3, 2.3); \node[anchor=west, font=\scriptsize] at (44.5, -33.6) {impossible à vérifier : son groupe n'est que dans un seul lot};
+  \end{tikzpicture}\par
+  \retenir{Plus on descend dans la classification, moins il reste de coquillages vérifiables.}
+\end{frame}

@@ -1,0 +1,22 @@
+% Nettoyage : incrustations du microscope masquées ; netteté contrôlée.
+\begin{frame}
+  \titre{L'image contient la date et l'échelle : nous les masquons}
+  \centering
+  \begin{tikzpicture}
+    \node[inner sep=0pt, anchor=south west] (img) at (0,0) {\includegraphics[width=66mm]{figures/archi_image.jpg}};
+    \foreach \a/\b/\c/\d in {0/41.14/21.01/49.47, 0/0/22.55/7.81, 46.2/0/66/13.2}{
+      \fill[nuit, opacity=0.8] (\a mm, \b mm) rectangle (\c mm, \d mm);}
+    \node[font=\scriptsize\bfseries, text=white] at (10.5mm, 45.3mm) {date};
+    \node[font=\scriptsize\bfseries, text=white] at (11.3mm, 3.9mm) {réglages};
+    \node[font=\scriptsize\bfseries, text=white] at (56.1mm, 6.6mm) {échelle};
+    % deux constats, deux actions
+    \node[bloc, sanscesure, anchor=north west, text width=24mm, font=\scriptsize] (c1) at (74mm, 47mm) {Date, réglages et échelle \textbf{trahissent le lot}};
+    \node[appris, sanscesure, right=6mm of c1, text width=24mm, font=\scriptsize] (a1) {\textbf{masqués} avant tout calcul};
+    \draw[fleche] (c1) -- (a1);
+    \node[bloc, sanscesure, anchor=north west, text width=24mm, font=\scriptsize] (c2) at (74mm, 22mm) {Un lot \textbf{plus sombre et plus flou}};
+    \node[appris, sanscesure, right=6mm of c2, text width=24mm, font=\scriptsize] (a2) {\textbf{testé} : la réponse ne change pas};
+    \draw[fleche] (c2) -- (a2);
+  \end{tikzpicture}\par
+  \figleg{Une image au microscope, zones masquées.}{}
+  \retenir{Sans ce masque, le modèle pourrait lire la date de la séance au lieu de la nacre.}
+\end{frame}

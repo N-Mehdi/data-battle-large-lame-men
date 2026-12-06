@@ -1,0 +1,75 @@
+% Diaporama du pitch Nacre : une diapo = un fichier du dossier diapos/.
+% Le diaporama (recit_combine.tex) n'est qu'une liste ordonnée de \diapo{nom} : déplacer une ligne déplace la diapo.
+% Compile avec pdfLaTeX (réglage par défaut d'Overleaf), deux compilations.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{recit}[2026/12/05 Diaporama Nacre : banque de diapos]
+\RequirePackage{nacre}
+
+% ---------- réglages d'une version (à écrire après \usepackage{recit})
+\newif\ifnomsdiapos \nomsdiaposfalse  % \nomsdiapostrue : écrit le nom du fichier de chaque diapo en pied de page
+
+% ---------- appeler une diapo de la banque
+% \diapo{nom}                 la diapo diapos/nom.tex, avec son titre d'origine
+% \diapo[Un autre titre]{nom} la même diapo, avec un autre titre
+\def\titreforce{}
+\def\nomdiapo{}
+\newcommand{\diapo}[2][]{\def\titreforce{#1}\def\nomdiapo{#2}\input{diapos/#2}\def\titreforce{}}
+
+% ---------- page de titre (diapos/titre.tex) : titre et sous-titre, à changer dans une version par \renewcommand
+\newcommand{\grandtitre}{Identifier l'origine biologique\\[1mm]d'une nacre par l'image}
+\newcommand{\soustitre}{Peu de données, une réponse hiérarchique qui sait s'arrêter}
+
+% ---------- sur-titre : le moment du récit, écrit en petit au-dessus du titre
+% \acte{Étape 2 · Les données}  vaut pour toutes les diapos qui suivent ;  \acte{}  l'enlève
+\def\actecourant{}
+\newcommand{\acte}[1]{\gdef\actecourant{#1}}
+
+% ---------- titre d'une diapo de la banque (remplace \frametitle)
+% Le sur-titre est posé au-dessus de la première ligne du titre, sans ajouter de ligne : la bande de titre
+% ne grandit que de 4 pt, et les diapos gardent la même place pour leur contenu.
+\newcommand{\titre}[1]{\frametitle{%
+  \ifx\actecourant\empty\else
+    \rule{0pt}{\metropolis@frametitle@padding + \totalheightof{X} + 4pt}%
+    \rlap{\raisebox{11.8pt}[0pt][0pt]{\normalfont\scriptsize\color{gris}\actecourant}}%
+  \fi
+  \ifx\titreforce\empty #1\else\titreforce\fi}}
+% Un titre ne se coupe jamais au milieu d'un mot ; pour choisir la coupure d'un titre long, écrire \\ dans le titre.
+\addtobeamertemplate{frametitle}{\hyphenpenalty=10000 \exhyphenpenalty=10000 }{}
+
+% ---------- pied de page : vide, sauf le nom du fichier si demandé
+\setbeamertemplate{frame footer}{\ifnomsdiapos{\ttfamily\color{accent}diapos/\nomdiapo.tex}\fi}
+
+% ---------- notes de l'orateur : invisibles, sauf avec \setbeameroption{show notes} dans le préambule
+\newcommand{\dire}[1]{\note{\footnotesize #1}}
+
+% ---------- annexes : hors décompte des diapos
+% \annexes avant la première diapo d'annexe, \finannexes juste avant \end{document}
+\newcounter{findiapos}
+\newcommand{\annexes}{\appendix\setcounter{findiapos}{\value{framenumber}}%
+  \setbeamertemplate{frame numbering}{}\acte{Annexe}}
+\newcommand{\finannexes}{\ifnum\value{findiapos}>0 \setcounter{framenumber}{\value{findiapos}}\fi}
+
+% ---------- éléments des diapos du récit
+% Grand chiffre, avec sa légende dessous
+\newcommand{\grandchiffre}[2]{{\fontsize{30}{32}\selectfont\bfseries\color{accent}#1\par}\vspace{1pt}{\footnotesize\color{gris}#2\par}}
+% Étiquette « cru / mesuré / décidé »
+\newcommand{\etiq}[1]{{\scriptsize\bfseries\color{gris}#1}}
+% Dans une diapo, « ! » est un caractère actif (français) : les mélanges de couleurs s'écrivent ici, pas dans les diapos.
+\colorlet{grisclair}{black!12}
+\colorlet{grispale}{black!4}
+\colorlet{alertepale}{alerte!20}
+\tikzset{
+  % boîte d'un fichier de la mémoire partagée
+  fichier/.style={draw=nuit, line width=0.5pt, fill=black!7, align=left, font=\scriptsize, inner sep=3.5pt},
+  % boîte d'une erreur ou d'une hypothèse abandonnée
+  faux/.style={draw=alerte, line width=0.8pt, fill=white, align=center, font=\scriptsize, inner sep=4pt, text=alerte},
+  % étiquette posée sur une flèche
+  surfleche/.style={font=\tiny, text=gris, fill=white, inner sep=1pt, align=center},
+  % point de la frise
+  jalon/.style={circle, fill=nuit, inner sep=0pt, minimum size=5pt},
+  jalonvide/.style={circle, draw=nuit, fill=white, line width=0.6pt, inner sep=0pt, minimum size=5pt},
+  % case d'un coquillage dans une barre de comptage
+  juste/.style={fill=accent, draw=white, line width=0.6pt},
+  fauxcase/.style={fill=alerte, draw=white, line width=0.6pt},
+  arret/.style={fill=black!12, draw=white, line width=0.6pt},
+}
